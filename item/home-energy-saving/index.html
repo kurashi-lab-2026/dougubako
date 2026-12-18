@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="資源エネルギー庁の省エネポータルサイト。冷暖房・照明・キッチン・掃除家電など、家庭でできる省エネ方法を紹介しています。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="くらしの道具箱">
+<meta property="og:title" content="家庭でできる省エネを機器ごとに確認">
+<meta property="og:description" content="資源エネルギー庁の省エネポータルサイト。冷暖房・照明・キッチン・掃除家電など、家庭でできる省エネ方法を紹介しています。">
+<meta property="og:image" content="https://dougubako.kurashi-lab-2026.workers.dev/assets/electricity.jpg">
+<meta property="og:image:alt" content="LED電球を手に持つ様子">
+<meta property="og:url" content="https://dougubako.kurashi-lab-2026.workers.dev/item/home-energy-saving/">
+<link rel="canonical" href="https://dougubako.kurashi-lab-2026.workers.dev/item/home-energy-saving/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<title>家庭でできる省エネを機器ごとに確認｜くらしの道具箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8efeb; --panel:#ffffff; --ink:#101a15; --muted:#33493f; --line:#dde7e0;
+  --accent:#0a6b56; --accent-dark:#074f3f; --accent-ink:#ffffff; --chip:#dce8df;
+  --k-info:#0a6b56; --k-info-bg:#e2f0ea;
+  --k-free:#145a92; --k-free-bg:#e3eef7;
+  --k-ai:#553aa3;   --k-ai-bg:#ece7f8;
+  --k-pr:#9e3506;   --k-pr-bg:#fae9dd;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#090f0c; --panel:#1b2821; --ink:#f2f7f4; --muted:#ccdacf; --line:#2a3a32;
+    --accent:#45d3ac; --accent-dark:#7ee0c2; --accent-ink:#06231b; --chip:#2a3b32;
+    --k-info:#63d8b5; --k-info-bg:#1d332a;
+    --k-free:#8ac4ef; --k-free-bg:#1d2f3f;
+    --k-ai:#c4aff5;   --k-ai-bg:#2c2545;
+    --k-pr:#f7a878;   --k-pr-bg:#3d281a; }
+}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;font-weight:500;line-height:1.75;font-family:var(--sans);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.head{background:var(--panel)}
+.head-in{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:800;
+  font-size:23px;letter-spacing:.06em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.logo svg{width:29px;height:29px;color:var(--accent);flex:none}
+.logo em{font-style:normal;color:var(--accent)}
+.nav{display:flex;gap:18px;font-size:15px;font-weight:700;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 0}
+.nav a:hover{color:var(--accent)}
+.crumbs{font-size:14px;color:var(--muted);padding:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none;font-weight:700}
+.crumbs a:hover{color:var(--accent)}
+article{background:var(--panel);margin:14px 0 26px;padding:30px 34px 34px}
+.hero-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--chip);margin-bottom:22px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:900;letter-spacing:.04em;
+  padding:4px 11px;background:var(--chip);color:var(--accent-dark)}
+.badge.k-info{background:var(--k-info-bg);color:var(--k-info)}
+.badge.k-free{background:var(--k-free-bg);color:var(--k-free)}
+.badge.k-ai{background:var(--k-ai-bg);color:var(--k-ai)}
+.badge.k-pr{background:var(--k-pr-bg);color:var(--k-pr)}
+.badge.k-deal{background:var(--k-pr-bg);color:var(--k-pr)}
+.badge.k-ended{background:var(--muted);color:var(--panel)}
+h1{margin:14px 0 10px;font-family:var(--serif);font-weight:800;
+  font-size:clamp(24px,4.6vw,32px);line-height:1.5}
+.meta-line{font-size:14.5px;color:var(--muted);line-height:1.9;margin:0 0 6px}
+.desc{color:var(--muted);line-height:2;font-size:16.5px;margin:0 0 8px}
+.benefit-box{background:var(--chip);padding:22px 24px;margin:20px 0 6px;text-align:center}
+.benefit-box .benefit{font-family:var(--serif);font-weight:800;font-size:clamp(28px,6vw,40px);
+  line-height:1.35;color:var(--accent-dark)}
+.benefit-box .benefit-note{font-size:14px;color:var(--muted);margin-top:4px}
+.benefit-box .deadline{margin-top:12px;font-weight:900;font-size:15px;color:var(--k-pr)}
+.benefit-box .deadline.ended{color:var(--muted)}
+.condition-box{background:var(--k-pr-bg);padding:20px 24px 18px;margin:14px 0 6px}
+.condition-box h2{margin:0 0 8px;color:var(--k-pr)}
+.condition-box ul{margin:0;padding-left:1.4em;line-height:2;font-size:16px;font-weight:700}
+table.spec{width:100%;border-collapse:collapse;font-size:15.5px;margin:18px 0 4px}
+table.spec th,table.spec td{padding:12px 16px;text-align:left;line-height:1.85;vertical-align:top}
+table.spec th{background:var(--chip);width:150px;font-weight:900;white-space:nowrap}
+table.spec tr:nth-child(even) td{background:var(--bg)}
+h2{margin:34px 0 12px;font-size:16.5px;letter-spacing:.08em;color:var(--accent-dark);font-weight:900}
+ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
+.body-text p{margin:0 0 14px;line-height:2;font-size:16px}
+.caution{background:var(--k-pr-bg);padding:17px 20px;font-size:15.5px;line-height:1.95}
+.prbox{background:var(--bg);padding:16px 20px;font-size:14px;color:var(--muted);line-height:1.9;margin-top:26px}
+.code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.code-row code{background:var(--k-ai-bg);color:var(--k-ai);font-weight:900;font-size:18px;
+  padding:10px 18px;letter-spacing:.08em}
+.code-row button{border:0;background:var(--chip);color:var(--accent-dark);font:inherit;
+  font-weight:900;padding:12px 20px;cursor:pointer;min-height:48px}
+.code-row button:hover{background:var(--accent);color:var(--accent-ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta{flex:1;min-width:240px;text-align:center;background:var(--accent);color:var(--accent-ink);
+  font-weight:900;padding:16px 20px;text-decoration:none;font-size:16.5px;
+  display:flex;align-items:center;justify-content:center;min-height:56px}
+.cta:hover{background:var(--accent-dark)}
+.back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
+  font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
+.back:hover{background:var(--chip);color:var(--accent-dark)}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
+.rel:hover{background:var(--chip)}
+.rel img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--chip)}
+.rel .rel-in{display:block;padding:12px 14px 15px}
+.rel h3{margin:8px 0 0;font-size:15.5px;line-height:1.6}
+footer{background:var(--panel);padding:28px 24px 42px;margin-bottom:34px;
+  font-size:14.5px;color:var(--muted);line-height:1.9}
+.foot-logo{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);letter-spacing:.06em}
+.foot-logo em{font-style:normal;color:var(--accent)}
+footer a{color:var(--muted);font-weight:700}
+@media (max-width:640px){
+  article{padding:22px 19px 26px}
+  table.spec th{width:104px;white-space:normal}
+  .related{grid-template-columns:1fr}
+  .nav{gap:14px}
+}
+@media print{ .head .nav,.cta-row,.code-row button{display:none!important} article{margin:0} }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="../../index.html" aria-label="くらしの道具箱 トップへ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 0 16-6 16-16C10 4 4 10 4 20Z"/><path d="M4 20C7 14 11 10 17 7"/></svg>
+      くらしの<em>道具箱</em>
+    </a>
+    <nav class="nav" aria-label="サイト内メニュー">
+      <a href="../../index.html#items">掲載一覧</a>
+      <a href="../../index.html#deals">お得情報</a>
+      <a href="../../index.html#categories">カテゴリー</a>
+      <a href="../../index.html#about">このサイトについて</a>
+      <a href="../../index.html#operator">運営者情報</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="../../index.html">トップ</a> ＞ <a href="../../index.html#items">掲載一覧</a> ＞ 家電・省エネ ＞ 便利情報</nav>
+<article>
+  <img class="hero-img" src="../../assets/electricity.jpg" alt="LED電球を手に持つ様子">
+  <div class="badges"><span class="badge k-info">便利情報</span><span class="badge">家電・省エネ</span></div>
+  <h1>家庭でできる省エネを機器ごとに確認</h1>
+  <p class="meta-line">出典：資源エネルギー庁 省エネポータルサイト（2026/12/17確認） ／ 掲載日：2026/12/17 ／ 読む目安：約2分</p>
+  <p class="desc">資源エネルギー庁の省エネポータルサイト。冷暖房・照明・キッチン・掃除家電など、家庭でできる省エネ方法を紹介しています。</p>
+  
+  <h2>まず知ること</h2><ul class="points"><li>冷暖房機器、照明、AV・情報家電、キッチン、掃除家電、風呂・トイレ、自動車など分野ごとに省エネ方法が整理されています</li><li>掲載データは一般財団法人省エネルギーセンターの実測値を使用し、機器・居住地域・住宅によって効果は異なります</li><li>省エネ効果は、電気料金・ガス料金などの金額や、原油換算、CO2削減量でも示されています</li><li>金額換算の電気料金単価は31円/kWh（令和4年7月の新電力料金目安単価）で、現在の契約単価とは異なる場合があります</li><li>暖房期間5.5か月、冷房期間3.6か月といった前提で試算されています</li></ul>
+  <h2>詳しく</h2><div class="body-text"><p>資源エネルギー庁の省エネポータルサイト「無理のない省エネ節約」は、家庭の中でできる効果的な省エネの方法を具体的に紹介するページです。タイトルの通り、我慢を強いるのではなく、機器の使い方の工夫で無理なく減らす考え方が中心です。冷暖房機器、照明、AV・情報家電、キッチン、掃除家電、風呂・トイレ、自動車と分野が分かれているため、自宅で使用時間の長い機器から確認できます。</p><p>効果の数字を読むときは、前提条件を合わせて見ることが大切です。掲載データは省エネルギーセンターの実測値をもとにし、使う機器や居住地域、住宅によって異なると明記されています。金額換算に使われている電気料金単価は令和4年7月の目安単価31円/kWhで、電気・ガスなどの料金単価は時期や地域により異なり、市況により改訂されることもあります。最新の単価が必要な場合は、契約しているエネルギー供給事業者に確認する形が案内されています。</p><p>試算の前提として、暖房期間は5.5か月（10月28日〜4月14日）、冷房期間は3.6か月（6月2日〜9月21日）とされています。住んでいる地域の気候や住宅の断熱性能、家族の生活時間によって実際の効果は変わるため、数字は目安として捉え、自宅の検針票や明細で使用量の変化を確認するのが確実です。</p><p>省エネは節約だけでなく、省資源や地球温暖化防止にもつながることが、原油換算やCO2削減量の表示で示されています。まずは使用時間が長く消費電力の大きい機器から見直し、続けられる工夫を選ぶことが、結果として大きな削減につながります。</p></div>
+  <h2>使い方・手順</h2><ol class="points"><li>自宅で使用時間が長い機器、消費電力の大きい機器を洗い出す</li><li>省エネポータルの分野別ページで、その機器の使い方の工夫を確認する</li><li>効果の金額は目安として捉え、自分の契約単価で置き換えて考える</li><li>無理のない工夫から始め、検針票や明細で使用量がどう変わったか確認する</li><li>古い機器で効果が出にくい場合は、買い換えの検討と合わせて判断する</li><li>季節の変わり目に、冷暖房の設定や使い方を見直す</li></ol>
+  <h2>使う前に確認</h2><div class="caution">暑さ・寒さの我慢は体調を崩す原因になります。特に夏場は熱中症に注意し、無理のない範囲で行ってください。掲載されている効果や金額は前提条件に基づく目安で、自宅の機器・地域・住宅・契約単価によって異なります。ガス機器など安全に関わるものは、取扱説明書の指示を優先してください。</div>
+  <div class="prbox">出典：資源エネルギー庁 省エネポータルサイト（2026/12/17確認）。料金・条件・機能は変更される場合がありますので、リンク先で最新の内容をご確認ください。</div>
+  <div class="cta-row">
+    <a class="cta" href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/" target="_blank" rel="noopener">省エネポータルを見る →</a>
+    <a class="back" href="../../index.html#items">掲載一覧へ戻る</a>
+  </div>
+  <h2>あわせて見ると役立つ掲載</h2>
+  <div class="related">
+    <a class="rel" href="../fluorescent-led/">
+      <img src="../../assets/led-light.jpg" alt="照明器具の電球を交換する手元" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>蛍光ランプの製造・輸出入禁止とLEDへの変更｜計画的に交換を</h3></span>
+    </a>
+    <a class="rel" href="../appliance-recycling/">
+      <img src="../../assets/appliance-recycle.jpg" alt="リビングに置かれたテレビ" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>家電4品目の処分｜リサイクル料金と引き取りの頼み方</h3></span>
+    </a>
+    <a class="rel" href="../aircon-filter-cleaning/">
+      <img src="../../assets/aircon.jpg" alt="壁に取り付けられたエアコンの室内機" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>エアコンのフィルター掃除｜月1〜2回で電気代の無駄を減らす</h3></span>
+    </a>
+    <a class="rel" href="../appliance-energy-label/">
+      <img src="../../assets/appliance-buy.jpg" alt="洗濯機が並んだ写真" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>家電の買い換えと「省エネルギーラベル」の見方</h3></span>
+    </a>
+  </div>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"家庭でできる省エネを機器ごとに確認","description":"資源エネルギー庁の省エネポータルサイト。冷暖房・照明・キッチン・掃除家電など、家庭でできる省エネ方法を紹介しています。","image":"https://dougubako.kurashi-lab-2026.workers.dev/assets/electricity.jpg","url":"https://dougubako.kurashi-lab-2026.workers.dev/item/home-energy-saving/","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"くらしの道具箱"},"publisher":{"@type":"Organization","name":"くらしの道具箱"}}</script>
+
+<footer>
+  <div class="foot-logo">くらしの<em>道具箱</em></div>
+  <div>暮らしの便利情報・無料サービス・AI紹介と、お得情報を、使う場面と条件から探せる紹介サイトです。</div>
+  <div>※「PR」と表示されたものは広告・紹介リンクを含みます。価格や条件はリンク先でご確認ください。</div>
+  <div><a href="../../index.html#operator">運営者情報</a> ／ <a href="../../index.html#ad-policy">広告表記</a> ／ <a href="../../privacy/">プライバシーポリシー</a> ／ <a href="mailto:W46789093@gmail.com">お問い合わせ</a></div>
+  <div>© くらしの道具箱</div>
+</footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ca479759c0143e3a79a57211e3bdd18"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "description": "総合情報サイトのデザイン案3パターンを比較できる試作品ページ。スマホ版とPC版の画面イメージを含む。",
+  "entry": "index.html",
+  "name": "くらしの道具箱",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "zong-he-qing-bao-saito-dezainan"
+}

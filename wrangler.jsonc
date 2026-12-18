@@ -1,0 +1,12 @@
+{
+  // くらしの道具箱：Cloudflare Workers（Static Assets）公開用設定
+  // 公開するのは public/ の中身だけです（作業用ファイルは含みません）。
+  // public/ は assets/tools/generate-item-pages.mjs --all で再生成できます。
+  // 公開URL（https://dougubako.kurashi-lab-2026.workers.dev/）は
+  // 同スクリプトの SITE_URL の1か所で設定しています。
+  "name": "dougubako",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./public"
+  }
+}

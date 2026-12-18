@@ -1,0 +1,69 @@
+くらしの道具箱 画像の出どころ（2026-12-17 差し替え）
+
+掲載カードとヒーローの写真は、フリー素材サイト Pexels の写真です。
+Pexels のライセンスでは、商用利用を含め無料で使用でき、クレジット表記は必須ではありません。
+下記は各ファイルの取得元URLです（サイズ調整と4:3への切り抜きのみ行っています）。
+Muse入門スライドの画面写真（muse-*.jpg）は運営者自身の画面写真のため、ここには含みません。
+
+ai-chat-phone.jpg
+  https://images.pexels.com/photos/10376167/pexels-photo-10376167.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+ai-intro.jpg
+  https://images.pexels.com/photos/29606842/pexels-photo-29606842.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
+ai-notebook.jpg
+  https://images.pexels.com/photos/2312369/pexels-photo-2312369.jpeg?auto=compress&w=1920
+ai-research.jpg
+  https://images.pexels.com/photos/4065876/pexels-photo-4065876.jpeg?auto=compress&cs=tinysrgb&w=1200
+aircon.jpg
+  https://images.pexels.com/photos/38788452/pexels-photo-38788452.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+appliance-recycle.jpg
+  https://images.pexels.com/photos/7512038/pexels-photo-7512038.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+budget.jpg
+  https://images.pexels.com/photos/5900184/pexels-photo-5900184.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1
+appliance-buy.jpg
+  https://images.pexels.com/photos/4700420/pexels-photo-4700420.jpeg?auto=compress&cs=tinysrgb&w=1200
+disaster-kit.jpg
+  https://images.pexels.com/photos/6994943/pexels-photo-6994943.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+food-expiry.jpg
+  https://images.pexels.com/photos/27175531/pexels-photo-27175531.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
+electricity.jpg
+  https://images.pexels.com/photos/3946160/pexels-photo-3946160.jpeg?auto=compress&cs=tinysrgb&w=1920
+emergency-7119.jpg
+  https://images.pexels.com/photos/4114022/pexels-photo-4114022.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+etax.jpg
+  https://images.pexels.com/photos/7680744/pexels-photo-7680744.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
+food-label.jpg
+  https://images.pexels.com/photos/5498218/pexels-photo-5498218.jpeg?auto=compress&cs=tinysrgb&w=600&loading=lazy
+food-safety.jpg
+  https://images.pexels.com/photos/5237980/pexels-photo-5237980.jpeg?auto=compress&cs=tinysrgb&w=800
+fridge.jpg
+  https://images.pexels.com/photos/5418581/pexels-photo-5418581.jpeg?auto=compress&cs=tinysrgb&w=600
+hazard-map.jpg
+  https://images.pexels.com/photos/24827062/pexels-photo-24827062/free-photo-of-dcim-100media-dji_0088-jpg.jpeg?auto=compress&cs=tinysrgb&w=600&loading=lazy
+hotline.jpg
+  https://images.pexels.com/photos/5237647/pexels-photo-5237647.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+house-documents.jpg
+  https://images.pexels.com/photos/7875839/pexels-photo-7875839.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+kikikuru.jpg
+  https://images.pexels.com/photos/27556143/pexels-photo-27556143.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+hero-kitchen.jpg
+  https://images.pexels.com/photos/7214451/pexels-photo-7214451.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1
+law-library.jpg
+  https://images.pexels.com/photos/19369819/pexels-photo-19369819.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+led-light.jpg
+  https://images.pexels.com/photos/5094563/pexels-photo-5094563.jpeg?auto=compress&w=1600
+legal-consult.jpg
+  https://images.pexels.com/photos/7841459/pexels-photo-7841459.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
+library.jpg
+  https://images.pexels.com/photos/9325321/pexels-photo-9325321.jpeg?h=1000&w=1500&fit=crop
+moving.jpg
+  https://images.pexels.com/photos/7204019/pexels-photo-7204019.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1000&h=750&fit=crop
+nenkin-net.jpg
+  https://images.pexels.com/photos/27086255/pexels-photo-27086255/free-photo-of-senior-man-wearing-a-blue-t-shirt-using-laptop-on-a-sofa.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1
+passbook.jpg
+  https://images.pexels.com/photos/9821387/pexels-photo-9821387.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+phone-consult.jpg
+  https://images.pexels.com/photos/7015078/pexels-photo-7015078.jpeg?auto=compress&cs=tinysrgb&w=750
+recall-check.jpg
+  https://images.pexels.com/photos/8879615/pexels-photo-8879615.jpeg?auto=compress&cs=tinysrgb&w=800
+food-loss.jpg
+  https://images.pexels.com/photos/15491800/pexels-photo-15491800.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load
