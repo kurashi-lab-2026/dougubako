@@ -76,3 +76,18 @@ water-timing.jpg（2026-12-19 追加、水を飲むタイミングの掲載用�
   https://images.pexels.com/photos/6715989/pexels-photo-6715989.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1
 bath-after-meal.jpg（2026-12-19 追加、食後の入浴の掲載用。Pexels実写、4:3に切り抜き）
   https://images.pexels.com/photos/3872909/pexels-photo-3872909.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+
+sim-card.jpg（2026-12-19 追加、即モバの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/a-mobile-phone-with-sim-and-memory-card-on-yellow-surface-14434414/
+rental-appliance.jpg（2026-12-19 追加、かして！どっとこむの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/front-load-washing-machine-beside-white-window-blinds-3935334/
+used-textbooks.jpg（2026-12-19 追加、専門書アカデミーの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/stack-of-textbooks-on-wooden-table-5239563/
+pc-rental-laptop.jpg（2026-12-19 追加、HAKU パソコンレンタルの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/laptop-and-notebook-on-a-desk-7670739/
+phone-repair.jpg（2026-12-19 追加、ダイワンテレコムの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/a-hand-fixing-an-electronic-device-using-screwdriver-6755075/
+freezer-shelf.jpg（2026-12-19 追加、冷凍庫レンタルの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/boxes-in-a-freezer-9784111/
+caricature.jpg（2026-12-19 追加、似顔絵グラフィックスの掲載用。Pexels実写、4:3に切り抜き）
+  https://www.pexels.com/photo/a-person-doing-caricature-4649254/
