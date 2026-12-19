@@ -1049,6 +1049,14 @@ footer{margin-top:76px}
 .deal-deadline .deadline-left{display:block;margin-top:3px}
 @media (max-width:720px){ .news a{padding:17px 19px} .deal-detail-link{flex:1} }
 </style>
+<!-- A8.net Link Manager -->
+<script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
+<script>
+  a8linkmgr({
+    "config_id": "owsLjYmoyuqcd0jhghby"
+  });
+</script>
+<!-- End A8.net Link Manager -->
 </head>
 <body>
 <header class="head">
@@ -2751,6 +2759,36 @@ var ITEMS = [
     url:"https://laws.e-gov.go.jp/",
     cta:"e-Gov法令検索を開く", sourceName:"デジタル庁 e-Gov法令検索", checked:"2026-12-17",
     pr:false, added:"2026-12-17", pop:68
+  },
+  {
+    id:"pcwrap-used-pc",
+    title:"PC WRAP｜3年保証つきの中古パソコン専門店",
+    category:"appliance", kind:"pr", type:"PR・商品",
+    desc:"PC WRAPは中古パソコンの専門店です。ほぼ全品に3年保証が付き、届いてから7日以内なら返品もできるので、中古でも安心して選びやすいお店です。",
+    points:[
+          "エスエヌシーが運営する、中古パソコンの専門店です",
+          "ほぼ全品に3年保証が付きます。申し込みは不要で、追加料金もかかりません",
+          "消耗品などは保証の対象外です",
+          "到着予定日から7日以内なら返品できます。返品の送料・手数料はお店の負担です"
+    ],
+    body:[
+          "新品のパソコンは高く、中古は安い代わりに「すぐ壊れないか」「合わなかったらどうするか」が心配になりがちです。PC WRAPは中古パソコンの専門店で、ほぼ全品に3年保証を付けているのが特徴です。保証は申し込み不要・追加料金なしで付くため、買ったあとに手続きを忘れる心配もありません。",
+          "届いてみてイメージと違った場合も、到着予定日から7日以内なら返品できます。返品にかかる送料や手数料はお店が負担すると案内されています。",
+          "ただし、消耗品などは保証の対象外です。どこまでが保証されるかは、買う前に公式サイトの保証の説明で確かめておきましょう。"
+    ],
+    steps:[
+          "使い道（文書作成・ネット・動画・オンライン会議など）と予算を決める",
+          "公式サイトで、画面の大きさ・メモリ・保存容量などを見比べて候補をしぼる",
+          "保証の内容（3年保証の範囲と、対象外になるもの）と返品の条件を確認する",
+          "届いたらすぐに電源を入れ、動作や付属品を確かめる。気になる点があれば7日以内に連絡する"
+    ],
+    caution:"保証の範囲・返品の条件・価格や在庫は変わることがあります。消耗品などは保証の対象外です。購入前に公式サイトで最新の内容を確認してください。",
+    image:"assets/ai-notebook.jpg", alt:"机の上のノートパソコンとコーヒー、メモ",
+    tags:"中古パソコン 中古PC パソコン ノートパソコン 保証 返品 PC WRAP ピーシーラップ",
+    url:"https://www.pcwrap.com/",
+    cta:"PC WRAP公式サイトを見る", sourceName:"PC WRAP公式サイト", checked:"",
+    pr:true, added:"2026-12-19", pop:60,
+    shop:"PC WRAP（運営：エスエヌシー）"
   }
   /* ここにA8.netの提携案件（kind:"pr", pr:true）や新しい情報を追加していく */
 ];
@@ -2981,7 +3019,7 @@ var OFFERS = [
     caution:"無料体験が終わると自動で有料会員になります。続けない場合は、終了日までにキャンセル手続きを済ませてください。登録を確定する前に、画面で会費の表示を確認しましょう。",
     url:"https://www.amazon.co.jp/amazonprime",
     cta:"Amazon公式ページを見る", sourceName:"Amazon.co.jp公式ページ",
-    checked:"2026-12-18", pr:false, pop:82
+    checked:"", pr:false, pop:82
   },
   {
     id:"unext-trial",
@@ -3906,7 +3944,7 @@ function dealCardHtml(x){
     + '</dl>'
     + '<p class="deal-caution"><b>先に確認：</b>'+esc(x.caution)+'</p>'
     + '<div class="deal-foot"><span class="src">出典：'+esc(x.sourceName)
-    + '（'+esc(fmtDate(x.checked))+'確認）'
+    + (x.checked ? '（'+esc(fmtDate(x.checked))+'確認）' : '')
     + (!ended && dealCheckedAgeDays(x) > 90
         ? '<span class="deal-stale">／確認から3か月以上経っています。最新は公式ページで</span>' : '')
     + (x.pr ? '／紹介リンク・招待特典を含みます' : '') + '</span>'

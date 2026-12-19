@@ -31,6 +31,17 @@
      analyticsTag() で1か所だけ定義し、--all で再実行するたびに
      全ページへ1つずつ入ります（何度実行しても重複しません）。
 
+   A8.netリンクマネージャーについて:
+     入れる場所は全ページ共通で、閉じる head タグの直前です
+     （トップ・記事全件・プライバシーポリシー）。タグは下の
+     a8LinkTag() で1か所だけ定義し、--all で再実行するたびに
+     全ページへ1つずつ入ります（何度実行しても重複しません）。
+
+   Search Console の確認ファイルについて:
+     --all は public/ を作り直すため、サイトのルートに置いた確認ファイル
+     （下の VERIFICATION_FILES）を public/ の直下へ毎回コピーします。
+     消すと Search Console の所有権確認が外れるので、残してください。
+
    OGP画像について:
      掲載（ITEMS）は各記事の image、お得情報（OFFERS）は下の
      OFFER_OG_IMAGES で記事に合う既存写真を割り当てます。
@@ -63,6 +74,24 @@ const CF_ANALYTICS_TOKEN = (process.env.CF_ANALYTICS_TOKEN || "6ca479759c0143e3a
 function analyticsTag() {
   return `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script><!-- End Cloudflare Web Analytics -->`;
 }
+
+/* ★ A8.netリンクマネージャーの設定はここ1か所（2026-12-19 設定）。
+   A8.netが発行したコードをそのまま出力する。目印のコメントで囲み、
+   再実行しても重複しないようにしている。 */
+const A8_LINKMGR_CONFIG_ID = "owsLjYmoyuqcd0jhghby";
+function a8LinkTag() {
+  return `<!-- A8.net Link Manager -->
+<script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
+<script>
+  a8linkmgr({
+    "config_id": "${A8_LINKMGR_CONFIG_ID}"
+  });
+</script>
+<!-- End A8.net Link Manager -->`;
+}
+
+/* ★ Search Console の確認ファイル（サイトのルートに置き、public/ 直下へコピーする） */
+const VERIFICATION_FILES = ["google65e1eb5e9045c453.html"];
 
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = resolve(here, "..", ".."); // assets/tools から2つ上 = サイトのルート
@@ -298,6 +327,7 @@ ${url ? `<meta property="og:url" content="${esc(url)}">\n<link rel="canonical" h
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>${CSS}</style>
+${a8LinkTag()}
 </head>
 <body>
 <header class="head">
@@ -366,6 +396,7 @@ ${url ? `<meta property="og:url" content="${esc(url)}">\n<link rel="canonical" h
 .policy-meta{background:var(--bg);padding:18px 20px;margin-top:38px}
 .policy-meta p{margin:0;font-size:15.5px}
 </style>
+${a8LinkTag()}
 </head>
 <body>
 <header class="head">
@@ -645,8 +676,15 @@ if (all) {
     if (!top.includes("\n</body>"))
       throw new Error("index.html に </body> が見つかりません");
     top = top.replace("\n</body>", "\n" + analyticsTag() + "\n</body>");
+    /* A8.netリンクマネージャー：目印つき・目印なし（手で入れたもの）の
+       どちらも外してから、閉じる head タグの直前に1つだけ入れ直す */
+    top = top.replace(/<!-- A8\.net Link Manager -->[\s\S]*?<!-- End A8\.net Link Manager -->\n?/g, "");
+    top = top.replace(/<script src="\/\/statics\.8me\.jp\/a8link\/a8linkmgr\.js"><\/script>\n<script>\n\s*a8linkmgr\(\{[\s\S]*?\}\);\n<\/script>\n?/g, "");
+    if (!top.includes("\n</head>"))
+      throw new Error("index.html に </head> が見つかりません");
+    top = top.replace("\n</head>", "\n" + a8LinkTag() + "\n</head>");
     writeFileSync(indexPath, top, "utf8");
-    console.log("更新: " + indexPath + "（canonical・og:url・og:image・解析タグの場所）");
+    console.log("更新: " + indexPath + "（canonical・og:url・og:image・解析タグ・A8.netタグの場所）");
   }
 
   /* public/ に公開してよいものだけを集める（作業用ファイルは入れない）。
@@ -656,6 +694,11 @@ if (all) {
   mkdirSync(publicDir, { recursive: true });
   for (const name of ["index.html", "sitemap.xml", "robots.txt"])
     cpSync(join(siteRoot, name), join(publicDir, name));
+  for (const name of VERIFICATION_FILES) {
+    if (!existsSync(join(siteRoot, name)))
+      throw new Error("Search Console の確認ファイルが見つかりません（消さないでください）: " + name);
+    cpSync(join(siteRoot, name), join(publicDir, name));
+  }
   for (const t of targets)
     cpSync(join(outDir, t.id), join(publicDir, "item", t.id), { recursive: true });
   cpSync(privacyDir, join(publicDir, "privacy"), { recursive: true });
@@ -676,3 +719,4 @@ console.log("og:imageを共通画像にした記事: " + commonOgCount + "件");
 if (all) console.log("sitemap.xml: 生成済み（" + (targets.length + 2) + "URL）");
 if (all) console.log("Cloudflare Web Analytics: 解析タグを全ページ（トップ・記事"
   + targets.length + "件・プライバシーポリシー）の </body> 直前に入れました");
+if (all) console.log("A8.netリンクマネージャー: タグを全ページの </head> 直前に入れました");
