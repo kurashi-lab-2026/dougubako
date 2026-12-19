@@ -1049,6 +1049,12 @@ footer{margin-top:76px}
 .deal-deadline .deadline-left{display:block;margin-top:3px}
 @media (max-width:720px){ .news a{padding:17px 19px} .deal-detail-link{flex:1} }
 </style>
+<script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
+<script>
+  a8linkmgr({
+    "config_id": "owsLjYmoyuqcd0jhghby"
+  });
+</script>
 </head>
 <body>
 <header class="head">
@@ -2981,7 +2987,7 @@ var OFFERS = [
     caution:"無料体験が終わると自動で有料会員になります。続けない場合は、終了日までにキャンセル手続きを済ませてください。登録を確定する前に、画面で会費の表示を確認しましょう。",
     url:"https://www.amazon.co.jp/amazonprime",
     cta:"Amazon公式ページを見る", sourceName:"Amazon.co.jp公式ページ",
-    checked:"2026-12-18", pr:false, pop:82
+    checked:"", pr:false, pop:82
   },
   {
     id:"unext-trial",
@@ -3906,7 +3912,7 @@ function dealCardHtml(x){
     + '</dl>'
     + '<p class="deal-caution"><b>先に確認：</b>'+esc(x.caution)+'</p>'
     + '<div class="deal-foot"><span class="src">出典：'+esc(x.sourceName)
-    + '（'+esc(fmtDate(x.checked))+'確認）'
+    + (x.checked ? '（'+esc(fmtDate(x.checked))+'確認）' : '')
     + (!ended && dealCheckedAgeDays(x) > 90
         ? '<span class="deal-stale">／確認から3か月以上経っています。最新は公式ページで</span>' : '')
     + (x.pr ? '／紹介リンク・招待特典を含みます' : '') + '</span>'
