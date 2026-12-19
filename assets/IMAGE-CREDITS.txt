@@ -67,24 +67,9 @@ recall-check.jpg
   https://images.pexels.com/photos/8879615/pexels-photo-8879615.jpeg?auto=compress&cs=tinysrgb&w=800
 food-loss.jpg
   https://images.pexels.com/photos/15491800/pexels-photo-15491800.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load
-pcwrap-laptop.jpg（2026-12-19 追加、PC WRAPの掲載用）
-  https://images.pexels.com/photos/6893341/pexels-photo-6893341.jpeg?w=600
-
-au-hikari-router.jpg（2026-12-19 追加、auひかりの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/32698507/pexels-photo-32698507/free-photo-of-wifi-6.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500
-creators-japan-editing.jpg（2026-12-19 追加、クリエイターズジャパンの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/8100053/pexels-photo-8100053.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
-mirable-shower.jpg（2026-12-19 追加、ミラブルの掲載用。Pexels実写、4:3に切り抜き）
+shower-head.jpg（2026-12-19 追加。ミラブルの掲載用。4:3に切り抜き）
   https://images.pexels.com/photos/13444800/pexels-photo-13444800.jpeg?cs=srgb&dl=pexels-darya-grey_owl-132130036-13444800.jpg&fm=jpg
-oakhouse-share.jpg（2026-12-19 追加、オークハウスの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/5157282/pexels-photo-5157282.jpeg?auto=compress&cs=tinysrgb&w=600
-r-contena-storage.jpg（2026-12-19 追加、.Rコンテナの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/27111449/pexels-photo-27111449/free-photo-of-konstruksjon-lager-interior-bokser.jpeg?auto=compress&cs=tinysrgb&w=1200&loading=lazy
-suido-plumber.jpg（2026-12-19 追加、水道救急センターの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
-gasshuku-driving.jpg（2026-12-19 追加、合宿免許受付センターの掲載用。Pexels実写、4:3に切り抜き）
-  https://images.pexels.com/photos/35865313/pexels-photo-35865313.jpeg
-emu-gel-cream.jpg（2026-12-19 追加、エミューの雫の掲載用。Pexels実写、4:3に切り抜き）
+skincare-jar.jpg（2026-12-19 追加。エミューの雫の掲載用。4:3に切り抜き）
   https://images.pexels.com/photos/4491157/pexels-photo-4491157.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
 
 water-timing.jpg（2026-12-19 追加、水を飲むタイミングの掲載用。Pexels実写、4:3に切り抜き）
