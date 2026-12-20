@@ -1048,6 +1048,34 @@ footer{margin-top:76px}
 .deal-detail-link:hover{background:var(--k-info-bg)}
 .deal-deadline .deadline-left{display:block;margin-top:3px}
 @media (max-width:720px){ .news a{padding:17px 19px} .deal-detail-link{flex:1} }
+
+/* ============================================================
+   スマホ表示の小さな直し（2026-12-20、指示16）
+   720px以下だけ。パソコン（721px以上）の見た目は変えない。
+   A カテゴリー横スクロール／D 検索欄／E 小さい文字／B カード横長
+   ============================================================ */
+@media (max-width:720px){
+  /* A: カテゴリーボタンは1行の横スクロール。右端が切れて見える形 */
+  .side-card{overflow:hidden}
+  .cats{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 -12px;padding:2px 12px}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 auto;white-space:nowrap}
+  /* D: 検索欄の案内文が切れにくい大きさ・余白（文は変えない） */
+  .search{gap:6px;padding:9px 12px}
+  .search input::placeholder{font-size:13px;letter-spacing:-.02em}
+  /* E: 13px未満だった文字を13.5pxに（バッジ／期限ピックアップの小さい文字／種類チップの件数） */
+  .badge{font-size:13.5px}
+  .deal-soon-item .soon-left small{font-size:13.5px}
+  .deal-group-chip .n{font-size:13.5px}
+  /* B: カードは横長（写真を左、題名を右）。題名が3行以内に収まる幅にする */
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .card{flex-direction:row}
+  .card .thumb{width:96px;aspect-ratio:auto;align-self:stretch}
+  .card .in{padding:13px 14px 14px;min-width:0}
+  .card h3{margin:6px 0 5px}
+}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
