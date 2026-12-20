@@ -1076,6 +1076,36 @@ footer{margin-top:76px}
   .card .in{padding:13px 14px 14px;min-width:0}
   .card h3{margin:6px 0 5px}
 }
+
+/* ============================================================
+   検索結果の上のお得情報の帯（2026-12-20、指示17）
+   言葉が入っていて、カテゴリー・種類が「すべて」のときだけ出る。
+   色は今のCSSの変数だけを使う。スマホでは1件を2〜3行にする。
+   ============================================================ */
+.deal-band{background:var(--k-pr-bg);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px 10px;margin:0 0 16px}
+.deal-band h3{margin:0 0 6px;font-size:15px;font-weight:900;color:var(--k-pr)}
+.deal-band-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;
+  padding:10px 0;border-top:1px solid var(--line)}
+.deal-band-item .badges{grid-column:1}
+.deal-band-title{grid-column:1;font-size:16px;font-weight:900;line-height:1.5;min-width:0}
+.deal-band-benefit{grid-column:1;font-size:14.5px;font-weight:900;color:var(--k-pr);line-height:1.55}
+.deal-band-cond{grid-column:1;font-size:13.5px;color:var(--muted);line-height:1.6;min-width:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deal-band-pr{grid-column:1;font-size:13.5px;color:var(--muted);line-height:1.6}
+.deal-band-more{grid-column:2;grid-row:1 / span 5;align-self:center;white-space:nowrap;
+  font-size:14.5px;font-weight:900;color:var(--accent-dark);text-decoration:none;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 15px}
+.deal-band-more:hover{background:var(--chip)}
+.deal-band-all{display:inline-block;padding:8px 0 4px;font-size:14.5px;font-weight:900;
+  color:var(--accent-dark)}
+@media (max-width:720px){
+  .deal-band{padding:12px 13px 8px;margin-bottom:12px}
+  .deal-band-item{gap:2px 10px;padding:9px 0}
+  .deal-band-title{font-size:15px}
+  .deal-band-cond{-webkit-line-clamp:1}
+  .deal-band-more{font-size:13.5px;padding:8px 12px}
+}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
@@ -4503,6 +4533,48 @@ function scrollToList(){
 }
 
 /* ============================================================
+   検索：お得情報の判定（候補と、結果の上の帯で共通に使う）
+   ============================================================ */
+function dealMatchesQuery(x, q){
+  return matchesQuery({title:x.title, desc:x.desc, tags:(x.provider||"")+" "+(x.benefit||""),
+    category:"all", type:"お得情報", sourceName:x.sourceName||"",
+    points:[x.period||"", x.condition||""], body:[], steps:[], caution:x.caution||""}, q);
+}
+function dealSearchHits(q){
+  return OFFERS.filter(function(x){ return dealMatchesQuery(x, q); })
+    .sort(function(a,b){
+      return (dealIsEnded(a) ? 1 : 0) - (dealIsEnded(b) ? 1 : 0)
+        || (b.pop||0)-(a.pop||0); });
+}
+/* 検索結果の一覧の上に出す、お得情報の小さな帯（指示17）。
+   言葉が入っていて、カテゴリーと種類がどちらも「すべて」で、
+   終了していないお得情報が合うときだけ、多くて2件出す。 */
+function dealBandHtml(){
+  if(!state.q.trim() || state.cat!=="all" || state.kind!=="all") return "";
+  var hits = dealSearchHits(state.q).filter(function(x){ return !dealIsEnded(x); });
+  if(!hits.length) return "";
+  var shown = hits.slice(0, 2);
+  var html = '<div class="deal-band"><h3>お得情報</h3>' + shown.map(function(x){
+    var badges = (x.groups||[]).map(function(g){
+      return '<span class="badge k-deal">'+esc(dealGroupName(g))+'</span>';
+    }).join("");
+    if(x.pr) badges += '<span class="badge k-pr">'+icon("tag")+'PR・紹介特典</span>';
+    return '<div class="deal-band-item">'
+      + '<div class="badges">'+badges+'</div>'
+      + '<div class="deal-band-title">'+esc(x.title)+'</div>'
+      + '<div class="deal-band-benefit">'+esc(x.benefit)+'</div>'
+      + '<div class="deal-band-cond">'+esc(x.condition)+'</div>'
+      + (x.pr ? '<div class="deal-band-pr">紹介リンク・招待特典を含みます</div>' : '')
+      + '<a class="deal-band-more" href="'+esc(pageHref(x.id))+'">詳しく見る →</a>'
+      + '</div>';
+  }).join("");
+  if(hits.length > shown.length)
+    html += '<a class="deal-band-all" href="#deals">ほかにも'
+      + (hits.length - shown.length) + '件のお得情報があります</a>';
+  return html + '</div>';
+}
+
+/* ============================================================
    描画：一覧（カテゴリー・種類・カード）
    ============================================================ */
 function render(){
@@ -4548,7 +4620,7 @@ function render(){
   $("resetBtn").classList.toggle("show", isFiltered);
 
   if(!list.length){
-    $("listArea").innerHTML = '<div class="empty"><h3>条件に合う掲載がありませんでした</h3>'
+    $("listArea").innerHTML = dealBandHtml() + '<div class="empty"><h3>条件に合う掲載がありませんでした</h3>'
       + '<p>検索の言葉を短くするか、カテゴリーと種類を「すべて」に戻してみてください。'
       + 'よく探される言葉からも探せます。</p>'
       + '<div class="wordchips">' + POPULAR_WORDS.map(function(w){
@@ -4558,7 +4630,7 @@ function render(){
     return;
   }
 
-  $("listArea").innerHTML = '<div class="grid">' + list.map(function(x){
+  $("listArea").innerHTML = dealBandHtml() + '<div class="grid">' + list.map(function(x){
     return '<a class="card" href="'+esc(pageHref(x.id))+'" aria-label="'+esc(x.title)+' の詳細を開く">'
       + '<div class="thumb"><img src="'+esc(x.image)+'" alt="'+esc(x.alt||"")+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>'
       + '<div class="in"><div class="badges">'+badgeHtml(x)+'</div>'
@@ -5041,13 +5113,7 @@ function openSuggest(){
   } else {
     var hits = ITEMS.filter(function(x){ return matchesQuery(x,q); })
       .sort(function(a,b){ return (b.pop||0)-(a.pop||0); }).slice(0,6);
-    var dealHits = OFFERS.filter(function(x){
-      return matchesQuery({title:x.title, desc:x.desc, tags:(x.provider||"")+" "+(x.benefit||""),
-        category:"all", type:"お得情報", sourceName:x.sourceName||"",
-        points:[x.period||"", x.condition||""], body:[], steps:[], caution:x.caution||""}, q);
-    }).sort(function(a,b){
-      return (dealIsEnded(a) ? 1 : 0) - (dealIsEnded(b) ? 1 : 0)
-        || (b.pop||0)-(a.pop||0); }).slice(0,4);
+    var dealHits = dealSearchHits(q).slice(0,4);
     if(!hits.length && !dealHits.length){ closeSuggest(); return; }
     html = (hits.length ? '<div class="sg-head">候補の掲載</div>' + hits.map(function(x){
       return '<a role="option" href="'+esc(pageHref(x.id))+'">'
