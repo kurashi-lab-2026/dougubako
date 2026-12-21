@@ -169,6 +169,17 @@ a{color:var(--accent)}
   border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;min-height:40px;
   backdrop-filter:blur(4px)}
 .scene:hover{background:rgba(255,255,255,.3)}
+/* 指示19：意見の募集文と困りごと箱へのボタン */
+.hero-voice{margin-top:20px;max-width:620px}
+.hero p.voice-text{font-size:15px;line-height:1.85}
+.voice-btn{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;
+  padding:12px 16px;background:var(--accent);color:var(--accent-ink);
+  font-weight:900;font-size:15px;line-height:1.5;text-decoration:none}
+.voice-btn svg{width:18px;height:18px;flex:none}
+.voice-btn .voice-arrow{margin-left:auto;flex:none}
+.voice-btn:hover{background:var(--accent-dark);color:var(--accent-ink)}
+.hero p.voice-note{margin-top:8px;font-size:13px;line-height:1.7;opacity:.92}
+@media print{.hero-voice{display:none!important}}
 
 /* ---------- list ---------- */
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -1179,6 +1190,11 @@ footer{margin-top:76px}
           <p class="kicker">便利情報・無料サービス・AI紹介</p>
           <h1>暮らしの「ちょっと困った」を、<br>探して解決。</h1>
           <p>家電やキッチン用品などの道具だけでなく、知っておくと役立つ便利情報、無料で使える公的サービス、AIの使い方まで。使う場面と条件から探せるように、出典と確認日を付けてまとめていきます。</p>
+          <div class="hero-voice">
+            <p class="voice-text">みなさんの意見、本当に聞かせてほしいです。暮らしの「ちょっと困った」ことや、続けているいい習慣、「こんな情報があったらいいのに」という声を募集しています。いただいた意見を参考にサイトを育てていくので、応援よろしくお願いします。</p>
+            <a class="voice-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfQHNDTlegzLwytaw-yxi0ojqcEOVchj8vF6PUpQiNnGycgTg/viewform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>困りごと・いい習慣を書く（Googleフォームが開きます）<span class="voice-arrow" aria-hidden="true">→</span></a>
+            <p class="voice-note">回答は公開されません。お返事はできません。名前や連絡先は書かないでください。</p>
+          </div>
           <div class="hero-stats" id="heroStats"></div>
         </div>
         <div class="scenes">
