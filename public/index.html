@@ -118,6 +118,10 @@ a{color:var(--accent)}
 .suggest button small{color:var(--muted);font-weight:500;margin-left:auto;white-space:nowrap}
 .suggest button:hover,.suggest button.sel{background:var(--chip)}
 .suggest .sg-words{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 14px}
+/* よく探される言葉は、横に並べて折り返す（縦に1行ずつ並ばない） */
+.suggest .sg-words .wordchip{display:inline-flex;width:auto;min-height:44px;padding:8px 16px;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;font-size:14.5px}
+.suggest .sg-words .wordchip:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--panel)}
 .nav{display:flex;gap:20px;font-size:14px;font-weight:700;white-space:nowrap}
 .nav a{color:var(--muted);text-decoration:none;padding:6px 0}
 .nav a:hover{color:var(--accent)}
