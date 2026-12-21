@@ -1174,6 +1174,27 @@ footer{margin-top:76px}
   background:var(--accent);color:var(--accent-ink)}
 .kind.on:hover{border-color:var(--accent)}
 .deal-genre-tile.on:hover{background:var(--chip);border-color:var(--accent)}
+
+/* ============================================================
+   読みにくさ・押しにくさの直し（2026-12-21、指示23）
+   1 ダークモード：オレンジ背景の文字を濃い色にする
+   2 検索を消す×ボタン：見た目はそのまま、押せる範囲を44pxに
+   3 スマホ（720px以下）：押せる高さを44px以上にする
+   ============================================================ */
+@media (prefers-color-scheme: dark){
+  .muse-tabs button.hot.on,.scenes .scene-row a.scene{color:var(--accent-ink)}
+  .scenes .scene-row a.scene:hover{background:var(--k-pr)}
+}
+.search .clear{position:relative}
+.search .clear::after{content:"";position:absolute;inset:-9px}
+@media (max-width:720px){
+  .wordchip,.toolbar .reset,.deal-toolbar .reset,.toc button,
+  .muse-tabs button,.kind,.cat,.deal-group-chip,
+  .toolbar select,.deal-toolbar select,.logo{min-height:44px}
+  .deal-band-all{min-height:44px;display:inline-flex;align-items:center}
+  .deal-band-more{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .foot-grid button,.foot-grid a{min-height:44px;display:flex;align-items:center}
+}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
