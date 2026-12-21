@@ -1156,6 +1156,24 @@ footer{margin-top:76px}
   .scenes-top a.scene{background:var(--k-pr-bg);color:var(--k-pr)}
   .scenes-top a.scene:hover{background:var(--k-pr-bg)}
 }
+
+/* ============================================================
+   スマホで見にくい2か所の直し（2026-12-21、指示22）
+   1 お得情報カード下：出典を1行にし、ボタンは次の行へ。
+     幅が足りないときはボタンが1つずつ全幅の行になる。
+   2 選んでいるボタン：hoverでも選んだ色のままにする。
+   ============================================================ */
+@media (max-width:720px){
+  .deal-foot .src{flex:1 1 100%;min-width:0}
+  .deal-foot .deal-copy{flex:1 1 100%;max-width:100%;white-space:nowrap}
+  .deal-foot .deal-detail-link,.deal-foot .deal-cta{
+    flex:1 1 150px;white-space:nowrap;min-height:46px;
+    padding-left:10px;padding-right:10px}
+}
+.kind.on:hover,.cat.on:hover,.deal-group-chip.on:hover{
+  background:var(--accent);color:var(--accent-ink)}
+.kind.on:hover{border-color:var(--accent)}
+.deal-genre-tile.on:hover{background:var(--chip);border-color:var(--accent)}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
