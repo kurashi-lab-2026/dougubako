@@ -4535,6 +4535,8 @@ function renderChrome(){
 function bindWordChips(root){
   root.querySelectorAll("[data-word]").forEach(function(b){
     b.addEventListener("click", function(){
+      state.cat = "all";
+      state.kind = "all";
       setQuery(b.dataset.word);
       closeSuggest();
       if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
