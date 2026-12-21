@@ -1128,6 +1128,30 @@ footer{margin-top:76px}
   .deal-more:hover{border-color:var(--accent);color:var(--accent-dark)}
 }
 @media print{ .deal-more{display:none!important} .deal-extra{display:grid!important} }
+
+/* ============================================================
+   スマホ：困りごとから探すを検索の下へ（2026-12-21、指示20）
+   720px以下だけ。パソコン（721px以上）の見た目は変えない。
+   スマホでは side 先頭の .scenes-top を出し、紹介文の中の
+   .scenes は出さない。ボタンは1行の横スクロール。
+   ============================================================ */
+.scenes-top{display:none}
+@media (max-width:720px){
+  .scenes{display:none}
+  .scenes-top{display:block;background:var(--panel);padding:12px;overflow:hidden}
+  .side .scenes-top h2{display:block;margin:0 0 10px;font-size:13.5px;
+    letter-spacing:.16em;color:var(--muted);font-weight:900}
+  .scenes-top .scene-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 -12px;padding:2px 12px}
+  .scenes-top .scene-row::-webkit-scrollbar{display:none}
+  .scenes-top .scene{flex:0 0 auto;white-space:nowrap;min-height:44px;
+    display:inline-flex;align-items:center;
+    background:var(--chip);color:var(--ink);text-decoration:none}
+  .scenes-top .scene:hover{background:var(--k-info-bg)}
+  .scenes-top a.scene{background:var(--k-pr-bg);color:var(--k-pr)}
+  .scenes-top a.scene:hover{background:var(--k-pr-bg)}
+}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
@@ -1169,6 +1193,10 @@ footer{margin-top:76px}
 <div class="wrap" id="top">
   <div class="body">
     <aside class="side">
+      <div class="scenes-top">
+        <h2>困りごとから探す</h2>
+        <div class="scene-row" id="sceneRowTop"></div>
+      </div>
       <div class="side-card">
         <h2>カテゴリー</h2>
         <div class="cats" id="cats"></div>
@@ -4504,14 +4532,19 @@ function renderChrome(){
     + '<div><b>'+countKind("free")+'件</b>無料で使えるサービス</div>'
     + '<div><b>'+esc(fmtDate(latestChecked))+'</b>最新の確認日</div>';
 
-  $("sceneRow").innerHTML = '<a class="scene" href="#seasonal">年末年始の準備を見る</a>'
+  var sceneHtml = '<a class="scene" href="#seasonal">年末年始の準備を見る</a>'
     + (trendsVisible ? '<a class="scene" href="#trends">今の話題・流行を見る</a>' : '')
     + '<a class="scene" href="#deals">お得情報タブを見る</a>'
     + SCENES.map(function(s,i){
     return '<button class="scene" data-scene="'+i+'">'+esc(s.label)+'</button>';
   }).join("");
-  $("sceneRow").querySelectorAll("[data-scene]").forEach(function(b){
-    b.addEventListener("click", function(){ applyScene(SCENES[Number(b.dataset.scene)]); });
+  ["sceneRow","sceneRowTop"].forEach(function(id){
+    var row = $(id);
+    if(!row) return;
+    row.innerHTML = sceneHtml;
+    row.querySelectorAll("[data-scene]").forEach(function(b){
+      b.addEventListener("click", function(){ applyScene(SCENES[Number(b.dataset.scene)]); });
+    });
   });
 
   $("legend").innerHTML = KINDS.filter(function(k){ return k.id!=="all"; }).map(function(k){
