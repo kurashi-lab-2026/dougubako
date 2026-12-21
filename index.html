@@ -1106,6 +1106,17 @@ footer{margin-top:76px}
   .deal-band-cond{-webkit-line-clamp:1}
   .deal-band-more{font-size:13.5px;padding:8px 12px}
 }
+
+/* お得情報：スマホでジャンルごとに最初の3件＋もっと見る（2026-12-21、指示18） */
+.deal-more{display:none}
+@media (max-width:720px){
+  .deal-genre:not(.deal-open) .deal-extra{display:none}
+  .deal-more{display:block;width:100%;min-height:44px;margin-top:12px;
+    border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:10px 14px;font-size:14.5px;font-weight:700}
+  .deal-more:hover{border-color:var(--accent);color:var(--accent-dark)}
+}
+@media print{ .deal-more{display:none!important} .deal-extra{display:grid!important} }
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
@@ -4320,7 +4331,7 @@ var OFFERS = [
 /* ============================================================
    状態と共通関数
    ============================================================ */
-var state = {cat:"all", kind:"all", q:"", sort:"pop", dealGenre:"all", dealGroup:"all", dealSort:"pop", dealShowEnded:false};
+var state = {cat:"all", kind:"all", q:"", sort:"pop", dealGenre:"all", dealGroup:"all", dealSort:"pop", dealShowEnded:false, dealOpenGenres:{}};
 var $ = function(id){ return document.getElementById(id); };
 
 function esc(s){
@@ -4825,7 +4836,7 @@ function sortDeals(list){
   }
   return sorted;
 }
-function dealCardHtml(x){
+function dealCardHtml(x, extra){
   var left = dealDaysLeft(x);
   var ended = dealIsEnded(x);
   var badges = (ended ? '<span class="badge k-ended">終了</span>' : '')
@@ -4834,7 +4845,7 @@ function dealCardHtml(x){
   }).join("");
   if(x.pr) badges += '<span class="badge k-pr">'+icon("tag")+'PR・紹介特典</span>';
   var external = /^https?:/.test(x.url || "");
-  return '<article class="deal-card'+(left !== null && left < 0 ? " expired" : "")
+  return '<article class="deal-card'+(extra ? " deal-extra" : "")+(left !== null && left < 0 ? " expired" : "")
     + '" id="deal-'+esc(x.id)+'">'
     + '<div class="deal-stub"><div class="deal-benefit">'+esc(x.benefit)+'</div>'
     + (x.benefitNote ? '<div class="deal-benefit-note">'+esc(x.benefitNote)+'</div>' : '')
@@ -5020,7 +5031,7 @@ function renderDeals(){
       + (endedShown.length
           ? '<div class="deal-grid" id="dealArchiveGrid"'
             + (state.dealShowEnded ? '' : ' style="display:none"') + '>'
-            + endedShown.map(dealCardHtml).join("") + '</div>'
+            + endedShown.map(function(x){ return dealCardHtml(x); }).join("") + '</div>'
           : '<div class="deal-archive-empty">現在、終了したお得情報はありません。期限を過ぎたものが出たら、自動でここへ移ります。</div>')
       + '</section>';
   }
@@ -5039,10 +5050,22 @@ function renderDeals(){
     bindDealCopy();
     return;
   }
+  var dealCollapsible = state.dealGenre==="all" && state.dealGroup==="all";
   $("dealArea").innerHTML = sections.map(function(sec){
     var soonCount = sec.items.filter(function(x){
       var left = dealDaysLeft(x); return left !== null && left >= 0; }).length;
-    return '<section class="deal-genre" id="deal-genre-'+esc(sec.id)
+    var sorted = sortDeals(sec.items);
+    var isOpen = !!state.dealOpenGenres[sec.id];
+    var cards = sorted.map(function(x, idx){
+      return dealCardHtml(x, dealCollapsible && idx >= 3);
+    }).join("");
+    var moreBtn = (dealCollapsible && sorted.length > 3)
+      ? '<button type="button" class="deal-more" data-deal-more="'+esc(sec.id)
+        + '" aria-expanded="'+isOpen+'" aria-controls="deal-grid-'+esc(sec.id)+'">'
+        + (isOpen ? "閉じる" : "このジャンルの残り"+(sorted.length-3)+"件を見る")
+        + '</button>' : '';
+    return '<section class="deal-genre'+(isOpen ? " deal-open" : "")
+      + '" id="deal-genre-'+esc(sec.id)
       + '" aria-labelledby="deal-genre-title-'+esc(sec.id)+'">'
       + '<div class="deal-genre-head"><div class="gh-top">'
       + (sec.num ? '<span class="gh-num">'+sec.num+'</span>' : '')
@@ -5050,9 +5073,17 @@ function renderDeals(){
       + '<span class="gh-n">'+sec.items.length+'件</span>'
       + (soonCount ? '<span class="gh-deadline">期限あり '+soonCount+'件</span>' : '')
       + '</div><p>'+esc(sec.desc)+'</p></div>'
-      + '<div class="deal-grid">' + sortDeals(sec.items).map(dealCardHtml).join("") + '</div>'
+      + '<div class="deal-grid" id="deal-grid-'+esc(sec.id)+'">' + cards + '</div>'
+      + moreBtn
       + '</section>';
   }).join("") + archiveHtml;
+  $("dealArea").querySelectorAll("[data-deal-more]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var gid = btn.getAttribute("data-deal-more");
+      state.dealOpenGenres[gid] = !state.dealOpenGenres[gid];
+      renderDeals();
+    });
+  });
   bindDealArchive();
   bindDealCopy();
 }
