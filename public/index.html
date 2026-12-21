@@ -4434,13 +4434,27 @@ function matchesQuery(x, q){
   var hay = haystack(x);
   return terms.every(function(t){ return hay.indexOf(t) >= 0; });
 }
+/* 検索の並びの点数：言葉ごとに、タイトル＝3点、タグ＝2点、それ以外＝1点 */
+function searchScore(x, q){
+  var terms = norm(q).split(/\s+/).filter(Boolean);
+  var title = norm(x.title), tags = norm(x.tags||"");
+  var score = 0;
+  terms.forEach(function(t){
+    if(title.indexOf(t) >= 0) score += 3;
+    else if(tags.indexOf(t) >= 0) score += 2;
+    else score += 1;
+  });
+  return score;
+}
 function filtered(){
   var list = ITEMS.filter(function(x){
     if(state.cat!=="all" && x.category!==state.cat) return false;
     if(state.kind!=="all" && x.kind!==state.kind) return false;
     return matchesQuery(x, state.q);
   });
-  if(state.sort==="pop") list.sort(function(a,b){ return (b.pop||0)-(a.pop||0); });
+  if(state.sort==="pop" && norm(state.q).trim()) list.sort(function(a,b){
+    return searchScore(b, state.q)-searchScore(a, state.q) || (b.pop||0)-(a.pop||0); });
+  else if(state.sort==="pop") list.sort(function(a,b){ return (b.pop||0)-(a.pop||0); });
   else if(state.sort==="new") list.sort(function(a,b){
     return String(b.added||"").localeCompare(String(a.added||"")) || (b.pop||0)-(a.pop||0); });
   else if(state.sort==="checked") list.sort(function(a,b){
@@ -5200,7 +5214,8 @@ function openSuggest(){
         }).join("") + '</div>';
   } else {
     var hits = ITEMS.filter(function(x){ return matchesQuery(x,q); })
-      .sort(function(a,b){ return (b.pop||0)-(a.pop||0); }).slice(0,6);
+      .sort(function(a,b){
+        return searchScore(b,q)-searchScore(a,q) || (b.pop||0)-(a.pop||0); }).slice(0,6);
     var dealHits = dealSearchHits(q).slice(0,4);
     if(!hits.length && !dealHits.length){ closeSuggest(); return; }
     html = (hits.length ? '<div class="sg-head">候補の掲載</div>' + hits.map(function(x){
