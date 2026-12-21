@@ -4617,6 +4617,8 @@ function render(){
     b.addEventListener("click", function(){
       state.cat = (state.cat===b.dataset.cat && b.dataset.cat!=="all") ? "all" : b.dataset.cat;
       render();
+      /* スマホでは、一覧がずっと下にあるので、押したら一覧まで動く */
+      if(window.matchMedia && window.matchMedia("(max-width:720px)").matches) scrollToList();
     });
   });
 
