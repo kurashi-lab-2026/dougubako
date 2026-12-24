@@ -5347,6 +5347,16 @@ searchInput.addEventListener("keydown", function(e){
 document.addEventListener("click", function(e){
   if(!e.target.closest(".searchbox")) closeSuggest();
 });
+/* スマホで、キーボードの「✓」を押して入力を終えたら、候補を閉じる（開いたままだと、画面がスクロールできなくなる） */
+(function(){
+  var box = document.querySelector(".searchbox");
+  if(!box) return;
+  box.addEventListener("focusout", function(){
+    setTimeout(function(){
+      if(!box.contains(document.activeElement)) closeSuggest();
+    }, 200);
+  });
+})();
 $("searchClear").addEventListener("click", function(){
   setQuery("");
   searchInput.focus();
