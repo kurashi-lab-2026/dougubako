@@ -1201,6 +1201,22 @@ footer{margin-top:76px}
   .deal-band-more{min-height:44px;display:flex;align-items:center;justify-content:center}
   .foot-grid button,.foot-grid a{min-height:44px;display:flex;align-items:center}
 }
+
+/* 指示27：探す・知る・試すの入口と、スマホの件数表示 */
+.hero-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin-top:20px}
+.hero-entry{min-height:88px;padding:12px;border:1px solid var(--accent);background:rgba(255,255,255,.14);color:#fff;text-align:left;backdrop-filter:blur(4px)}
+.hero-entry:hover{background:rgba(255,255,255,.3)}
+.hero-entry .entry-head{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:900;line-height:1.4}
+.hero-entry svg{width:19px;height:19px;flex:none}
+.hero-entry .entry-desc{display:block;margin-top:6px;font-size:13px;line-height:1.55}
+@media (max-width:720px){
+  .hero-entries{gap:8px}
+  .hero-entry{min-height:96px;padding:10px 8px}
+  .hero-stats{gap:6px 14px;margin-top:16px;padding-top:12px}
+  .hero-stats div{font-size:13px;line-height:1.45}
+  .hero-stats b{display:inline;font-size:16px;margin-right:4px}
+}
+@media print{.hero-entries{display:none!important}}
 </style>
 <!-- A8.net Link Manager -->
 <script src="//statics.8me.jp/a8link/a8linkmgr.js"></script>
@@ -1267,6 +1283,11 @@ footer{margin-top:76px}
           <p class="kicker">便利情報・無料サービス・AI紹介</p>
           <h1>暮らしの「ちょっと困った」の、<br>入口。</h1>
           <p>家電やキッチン用品などの道具だけでなく、知っておくと役立つ便利情報、無料で使える公的サービス、AIの使い方まで。使う場面と条件から探せるように、出典と確認日を付けてまとめていきます。</p>
+          <div class="hero-entries" aria-label="探す・知る・試す">
+            <button class="hero-entry" type="button" data-entry="search"><span class="entry-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>探す</span><span class="entry-desc">場面や困りごとから探す</span></button>
+            <button class="hero-entry" type="button" data-entry="info"><span class="entry-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>知る</span><span class="entry-desc">役立つ情報や使い方</span></button>
+            <button class="hero-entry" type="button" data-entry="try"><span class="entry-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9Z"/></svg>試す</span><span class="entry-desc">無料サービスやAI</span></button>
+          </div>
           <div class="hero-voice">
             <p class="voice-text">みなさんの意見、本当に聞かせてほしいです。暮らしの「ちょっと困った」ことや、続けているいい習慣、「こんな情報があったらいいのに」という声を募集しています。いただいた意見を参考にサイトを育てていくので、応援よろしくお願いします。</p>
             <a class="voice-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfQHNDTlegzLwytaw-yxi0ojqcEOVchj8vF6PUpQiNnGycgTg/viewform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>困りごと・いい習慣を書く（Googleフォームが開きます）<span class="voice-arrow" aria-hidden="true">→</span></a>
@@ -4474,6 +4495,10 @@ function kindOf(id){
   for(var i=0;i<KINDS.length;i++) if(KINDS[i].id===id) return KINDS[i];
   return KINDS[0];
 }
+function kindLabel(id){
+  if(id==="free+ai") return "無料サービス・AI紹介";
+  return kindOf(id).name;
+}
 function itemById(id){
   for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i];
   return null;
@@ -4528,7 +4553,7 @@ function searchScore(x, q){
 function filtered(){
   var list = ITEMS.filter(function(x){
     if(state.cat!=="all" && x.category!==state.cat) return false;
-    if(state.kind!=="all" && x.kind!==state.kind) return false;
+    if(state.kind!=="all" && state.kind.split("+").indexOf(x.kind) < 0) return false;
     return matchesQuery(x, state.q);
   });
   if(state.sort==="pop" && norm(state.q).trim()) list.sort(function(a,b){
@@ -4690,6 +4715,21 @@ function setQuery(q, silent){
 function scrollToList(){
   $("items").scrollIntoView({behavior:"smooth", block:"start"});
 }
+document.querySelectorAll("[data-entry]").forEach(function(b){
+  b.addEventListener("click", function(){
+    if(b.dataset.entry==="search"){
+      var target = window.matchMedia && window.matchMedia("(max-width:720px)").matches
+        ? document.querySelector(".scenes-top") : document.querySelector(".scenes");
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    state.cat = "all";
+    state.kind = b.dataset.entry==="info" ? "info" : "free+ai";
+    setQuery("", true);
+    render();
+    scrollToList();
+  });
+});
 
 /* ============================================================
    検索：お得情報の判定（候補と、結果の上の帯で共通に使う）
@@ -4759,8 +4799,9 @@ function render(){
     return k.id==="all" || countKind(k.id) > 0;
   }).map(function(k){
     var dot = k.id==="all" ? "" : '<span class="dot" style="background:var(--k-'+k.id+')"></span>';
-    return '<button class="kind'+(state.kind===k.id?" on":"")+'" data-kind="'+k.id
-      + '" aria-pressed="'+(state.kind===k.id)+'">'
+    var kindOn = state.kind===k.id || (state.kind==="free+ai" && (k.id==="free" || k.id==="ai"));
+    return '<button class="kind'+(kindOn?" on":"")+'" data-kind="'+k.id
+      + '" aria-pressed="'+kindOn+'">'
       + dot + esc(k.name) + '<span class="n">'+countKind(k.id)+'</span></button>';
   }).join("")
     + '<a class="kind deal-tab" href="#deals" style="text-decoration:none">'
@@ -4775,7 +4816,7 @@ function render(){
   var list = filtered();
   $("count").textContent = list.length + "件";
   var label = catOf(state.cat).name;
-  if(state.kind!=="all") label += " ／ " + kindOf(state.kind).name;
+  if(state.kind!=="all") label += " ／ " + kindLabel(state.kind);
   if(state.q.trim()) label += " ／ 「" + state.q.trim() + "」の検索結果";
   $("catName").textContent = label;
   $("catDesc").textContent = state.cat!=="all" ? catOf(state.cat).desc : "";
