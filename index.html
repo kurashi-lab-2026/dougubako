@@ -24,9 +24,10 @@
                           新着・フッター索引・構造化データに自動反映される
     5. script の描画関数 … render系。新しい表示は関数を1つ足して呼ぶ
 
-  画像について（2026-12-17）:
-    掲載カードとヒーローの写真はフリー素材サイトPexelsの実写で、
-    取得元URLの一覧は assets/IMAGE-CREDITS.txt に記録しています。
+  画像について（2026-12-22）:
+    ヒーローの背景は、運営者がGPTで生成した画像（assets/hero-under.jpg）。
+    掲載カードの写真はPexelsの実写で、取得元URLの一覧は
+    assets/IMAGE-CREDITS.txt に記録しています。
     Muse入門スライドの画面写真（muse-*.jpg）は運営者自身の画面写真です。
 
   記事ごとの個別ページ（2026-12-18 全件生成）:
@@ -154,8 +155,13 @@ a{color:var(--accent)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;color:#fff;border-radius:18px;overflow:hidden;margin-bottom:20px;
-  background:linear-gradient(100deg,rgba(5,46,36,.92) 30%,rgba(5,46,36,.55) 66%,rgba(5,46,36,.18)),
-    url(assets/hero-kitchen.jpg) center 40%/cover no-repeat}
+  background:linear-gradient(180deg,rgba(5,46,36,0) 52%,rgba(5,46,36,.72) 100%),
+    linear-gradient(100deg,rgba(5,46,36,.92) 30%,rgba(5,46,36,.64) 66%,rgba(5,46,36,.25)),
+    url(assets/hero-under.jpg) right 40%/cover no-repeat}
+@media (max-width:720px){
+  .hero{background:linear-gradient(180deg,rgba(5,46,36,.72) 0%,rgba(5,46,36,.64) 45%,rgba(5,46,36,.85) 100%),
+    url(assets/hero-under.jpg) 62% 78%/cover no-repeat}
+}
 .hero-in{padding:38px 34px 30px}
 .hero .kicker{font-size:12.5px;font-weight:900;letter-spacing:.22em;opacity:.9;margin:0 0 12px}
 .hero h1{margin:0 0 12px;font-family:var(--serif);font-weight:800;
