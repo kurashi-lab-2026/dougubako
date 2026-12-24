@@ -156,10 +156,10 @@ a{color:var(--accent)}
 /* ---------- hero ---------- */
 .hero{position:relative;color:#fff;border-radius:18px;overflow:hidden;margin-bottom:20px;
   background:linear-gradient(180deg,rgba(5,46,36,0) 52%,rgba(5,46,36,.72) 100%),
-    linear-gradient(100deg,rgba(5,46,36,.86) 30%,rgba(5,46,36,.52) 66%,rgba(5,46,36,.12)),
+    linear-gradient(100deg,rgba(5,46,36,.88) 30%,rgba(5,46,36,.64) 66%,rgba(5,46,36,.12)),
     url(assets/hero-under.jpg) right 40%/cover no-repeat}
 @media (max-width:720px){
-  .hero{background:linear-gradient(180deg,rgba(5,46,36,.58) 0%,rgba(5,46,36,.48) 45%,rgba(5,46,36,.72) 100%),
+  .hero{background:linear-gradient(180deg,rgba(5,46,36,.66) 0%,rgba(5,46,36,.64) 45%,rgba(5,46,36,.8) 100%),
     url(assets/hero-under.jpg) 88% 78%/cover no-repeat}
 }
 .hero-in{padding:38px 34px 30px}
@@ -1204,7 +1204,7 @@ footer{margin-top:76px}
 
 /* 指示27：探す・知る・試すの入口と、スマホの件数表示 */
 .hero-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin-top:20px}
-.hero-entry{min-height:88px;padding:12px;border:1px solid var(--accent);background:rgba(255,255,255,.14);color:#fff;text-align:left;backdrop-filter:blur(4px)}
+.hero-entry{min-height:88px;padding:12px;border:1px solid var(--accent);background:rgba(255,255,255,.08);color:#fff;text-align:left;backdrop-filter:blur(4px)}
 .hero-entry:hover{background:rgba(255,255,255,.3)}
 .hero-entry .entry-head{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:900;line-height:1.4}
 .hero-entry svg{width:19px;height:19px;flex:none}
@@ -1284,7 +1284,7 @@ footer{margin-top:76px}
         <div class="hero-in">
           <p class="kicker">便利情報・無料サービス・AI紹介</p>
           <h1>暮らしの「ちょっと困った」の、<br>入口。</h1>
-          <p>便利情報、無料サービス、AIの使い方を、場面と条件から探せる入口です。出典と確認日を付けています。</p>
+          <p>便利情報、無料サービス、AIの使い方を、場面と条件から探せる入口です。出典と確認日を付けてまとめていきます。</p>
           <div class="hero-entries" aria-label="探す・知る・試す">
             <button class="hero-entry" type="button" data-entry="search"><span class="entry-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>探す</span><span class="entry-desc">場面や困りごとから探す</span></button>
             <button class="hero-entry" type="button" data-entry="info"><span class="entry-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>知る</span><span class="entry-desc">役立つ情報や使い方</span></button>
