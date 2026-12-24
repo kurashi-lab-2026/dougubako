@@ -4710,7 +4710,10 @@ function dealSearchHits(q){
    終了していないお得情報が合うときだけ、多くて2件出す。 */
 function dealBandHtml(){
   if(!state.q.trim() || state.cat!=="all" || state.kind!=="all") return "";
-  var hits = dealSearchHits(state.q).filter(function(x){ return !dealIsEnded(x); });
+  var hits = dealSearchHits(state.q).filter(function(x){
+    return !dealIsEnded(x) && matchesQuery({title:x.title, desc:"", tags:(x.provider||"")+" "+(x.benefit||""),
+      category:"all", type:"", sourceName:"", points:[], body:[], steps:[], caution:""}, state.q);
+  });
   if(!hits.length) return "";
   var shown = hits.slice(0, 2);
   var html = '<div class="deal-band"><h3>お得情報</h3>' + shown.map(function(x){
@@ -5317,7 +5320,10 @@ function openSuggest(){
     a.addEventListener("click", closeSuggest);
   });
 }
+var typedSinceFocus = false, lastPointerDown = 0;
+document.addEventListener("pointerdown", function(){ lastPointerDown = Date.now(); }, true);
 searchInput.addEventListener("input", function(e){
+  typedSinceFocus = true;
   state.q = e.target.value;
   $("searchClear").classList.toggle("show", !!e.target.value);
   render();
@@ -5353,7 +5359,14 @@ document.addEventListener("click", function(e){
   if(!box) return;
   box.addEventListener("focusout", function(){
     setTimeout(function(){
-      if(!box.contains(document.activeElement)) closeSuggest();
+      if(box.contains(document.activeElement)) return;
+      closeSuggest();
+      /* キーボードの「✓」で入力を終えたときは、決定（Enter）と同じに、結果の一覧へ動く。
+         画面のほかの場所をタップしたとき（直前にタップがあったとき）は、動かない */
+      var tapped = Date.now() - lastPointerDown < 600;
+      if(typedSinceFocus && !tapped && state.q.trim()
+         && window.matchMedia && window.matchMedia("(max-width:720px)").matches) scrollToList();
+      typedSinceFocus = false;
     }, 200);
   });
 })();
