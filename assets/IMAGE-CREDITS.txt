@@ -101,3 +101,5 @@ giq-stationery.jpg（2026-12-20 追加、GIQ 子ども能力遺伝子検査の�
 muse-data-control-off.jpg（2026-12-20 追加、Museの始め方と安全設定の掲載用。運営者自身の画面写真）
 
 hero-under.jpg（2026-12-22 追加、トップの背景。運営者がGPTで生成した画像。サイズ調整とJPEG化のみ行っています。商用利用の確認：運営者）
+jaic-college.jpg（2026-12-24 追加、ジェイック 就職カレッジの掲載用。Pexels実写、4:3に切り抜き）
+  pexels 4841641
