@@ -5334,7 +5334,12 @@ searchInput.addEventListener("keydown", function(e){
     opts.forEach(function(o,i){ o.classList.toggle("sel", i===selIndex); });
   } else if(e.key==="Enter"){
     if(selIndex>=0 && opts[selIndex]){ e.preventDefault(); opts[selIndex].click(); }
-    else { closeSuggest(); scrollToList(); }
+    else {
+      closeSuggest();
+      /* スマホでは、キーボードが結果をかくすので、決定（Enter）したら閉じる */
+      if(window.matchMedia && window.matchMedia("(max-width:720px)").matches) searchInput.blur();
+      scrollToList();
+    }
   } else if(e.key==="Escape"){
     closeSuggest();
   }
