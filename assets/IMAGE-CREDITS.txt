@@ -104,8 +104,8 @@ hero-under.jpg（2026-12-22 追加、トップの背景。運営者がGPTで生�
 jaic-college.jpg（2026-12-24 追加、ジェイック 就職カレッジの掲載用。Pexels実写、4:3に切り抜き）
   pexels 4841641
 
-year-end-mail.jpg（2026-12-27 追加。年末年始の郵便配達の掲載用。4:3に切り抜き）
-  https://images.pexels.com/photos/4199223/pexels-photo-4199223.jpeg?auto=compress&cs=tinysrgb&w=1600
+year-end-mail.jpg（2026-12-27 追加。年末年始の郵便配達の掲載用。日本の郵便ポスト。フリー素材サイト「ぱくたそ」の写真。商用利用可・クレジット表記は任意。4:3に切り抜き）
+  https://www.pakutaso.com/20231037289post-42722.html（素材ファイル：https://download.pakutaso.com/shared/img/thumb/89shimari96a_TP_V.jpg）
 water-pipe-freeze.jpg（2026-12-27 追加。水道管の凍結対策の掲載用。4:3に切り抜き）
   https://images.pexels.com/photos/1679610/pexels-photo-1679610.jpeg?auto=compress&cs=tinysrgb&w=1600
 child-medical-8000.jpg（2026-12-27 追加。子ども医療電話相談#8000の掲載用。4:3に切り抜き）
