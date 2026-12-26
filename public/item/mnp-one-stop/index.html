@@ -105,6 +105,7 @@ ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
 .back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
   font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
 .back:hover{background:var(--chip);color:var(--accent-dark)}
+.ended-note{background:var(--chip);color:var(--ink);padding:14px 18px;margin:18px 0;font-weight:700;line-height:1.8}
 .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
 .rel:hover{background:var(--chip)}
@@ -154,6 +155,7 @@ footer a{color:var(--muted);font-weight:700}
 <article>
   <img class="hero-img" src="../../assets/mnp-phone.jpg" alt="オレンジ色の背景をバックにスマートフォンを持つ手">
   <div class="badges"><span class="badge k-info">便利情報</span><span class="badge">通信・スマホ</span></div>
+  
   <h1>電話番号を変えずに乗り換える｜MNPワンストップ方式</h1>
   <p class="meta-line">出典：総務省 携帯電話ポータルサイト（2026/12/20確認） ／ 掲載日：2026/12/20 ／ 読む目安：約1分</p>
   <p class="desc">MNPを使うと、携帯会社を乗り換えても今の電話番号をそのまま使えます。ワンストップ方式では、乗換え先のWebサイトで申し込むだけで手続きできます。</p>
@@ -173,20 +175,42 @@ footer a{color:var(--muted);font-weight:700}
       <img src="../../assets/contract-cancel.jpg" alt="スマートフォンの画面に署名する手元" loading="lazy" decoding="async">
       <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>通信契約をやめたいときの制度｜初期契約解除・確認措置</h3></span>
     </a>
+    <a class="rel" href="../year-end-mail/" data-show-until="2027-01-03">
+      <img src="../../assets/year-end-mail.jpg" alt="赤いポストと冬の道" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>年末年始の郵便配達、普通郵便は休む日があります</h3></span>
+    </a>
+    <a class="rel" href="../water-pipe-freeze/">
+      <img src="../../assets/water-pipe-freeze.jpg" alt="冬の屋外の蛇口と水道管" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>帰省で家を空ける前に、水道管の凍結対策</h3></span>
+    </a>
     <a class="rel" href="../disaster-stockpile/">
       <img src="../../assets/disaster-kit.jpg" alt="水や缶詰など、備蓄した食料が並ぶ様子" loading="lazy" decoding="async">
       <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>家庭の備蓄は「最低3日分」から</h3></span>
     </a>
-    <a class="rel" href="../water-timing/">
-      <img src="../../assets/water-timing.jpg" alt="テーブルに置かれた水の入ったカラフェとグラス" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>水を飲むタイミング｜目覚め・寝る前・入浴の前後</h3></span>
-    </a>
-    <a class="rel" href="../bath-after-meal/">
-      <img src="../../assets/bath-after-meal.jpg" alt="浴槽の縁に置かれた丸めた白いタオル" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>食後の入浴は30分〜1時間あける｜消化と水分補給</h3></span>
-    </a>
   </div>
 </article>
+<script>
+(function(){
+  /* showUntil を過ぎた掲載：上部に終了表示を出し、関連掲載から外す。
+     日付の判断は日本時間。公式ページへのボタンは残す。 */
+  function todayJst(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+        year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    }catch(e){
+      var n = new Date();
+      return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+        + "-" + String(n.getDate()).padStart(2,"0");
+    }
+  }
+  var today = todayJst();
+  var note = document.getElementById("endedNote");
+  if(note && note.getAttribute("data-show-until") < today) note.hidden = false;
+  document.querySelectorAll(".related .rel[data-show-until]").forEach(function(a){
+    if(a.getAttribute("data-show-until") < today) a.remove();
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"電話番号を変えずに乗り換える｜MNPワンストップ方式","description":"MNPを使うと、携帯会社を乗り換えても今の電話番号をそのまま使えます。ワンストップ方式では、乗換え先のWebサイトで申し込むだけで手続きできます。","image":"https://dougubako.kurashi-lab-2026.workers.dev/assets/mnp-phone.jpg","url":"https://dougubako.kurashi-lab-2026.workers.dev/item/mnp-one-stop/","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"くらしの道具箱"},"publisher":{"@type":"Organization","name":"くらしの道具箱"}}</script>
 
 <footer>

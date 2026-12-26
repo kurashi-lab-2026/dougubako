@@ -189,8 +189,16 @@ function readMinutes(item) {
     (item.steps || []).join(""), item.caution || ""].join("").length;
   return Math.max(1, Math.round(chars / 650));
 }
+/* showUntil（任意）：その日（日本時間）の終わりまで表示する最後の日。
+   生成時点で過ぎている掲載は関連掲載に入れない。生成後に過ぎた分は、
+   個別ページのスクリプトが関連掲載から外し、上部に終了表示を出す。 */
+function todayJst() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo",
+    year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+function itemVisible(x) { return !x.showUntil || String(x.showUntil) >= todayJst(); }
 function relatedItems(item) {
-  return ITEMS.filter(x => x.id !== item.id)
+  return ITEMS.filter(x => x.id !== item.id && itemVisible(x))
     .map(x => ({ x, score: (x.category === item.category ? 2 : 0) + (x.kind === item.kind ? 1 : 0) }))
     .sort((a, b) => b.score - a.score || (b.x.pop || 0) - (a.x.pop || 0))
     .slice(0, 4).map(r => r.x);
@@ -283,6 +291,7 @@ ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
 .back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
   font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
 .back:hover{background:var(--chip);color:var(--accent-dark)}
+.ended-note{background:var(--chip);color:var(--ink);padding:14px 18px;margin:18px 0;font-weight:700;line-height:1.8}
 .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
 .rel:hover{background:var(--chip)}
@@ -485,6 +494,7 @@ function itemPage(item, og) {
 <article>
   ${item.image ? `<img class="hero-img" src="${esc(assetUrl(item.image))}" alt="${esc(item.alt || "")}">` : ""}
   <div class="badges"><span class="badge k-${esc(item.kind)}">${esc(item.type || kind.name)}</span><span class="badge">${esc(cat.name)}</span>${item.pr ? '<span class="badge k-pr">PR・紹介リンク</span>' : ""}</div>
+  ${item.showUntil ? `<div class="ended-note" id="endedNote" data-show-until="${esc(item.showUntil)}" hidden>この掲載の表示期間は終了しています（${esc(fmtDate(item.showUntil))}まで）。内容は当時の案内です。最新は公式ページでご確認ください。</div>` : ""}
   <h1>${esc(item.title)}</h1>
   <p class="meta-line">出典：${esc(item.sourceName || "")}${item.checked ? "（" + fmtDate(item.checked) + "確認）" : ""} ／ 掲載日：${fmtDate(item.added)} ／ 読む目安：約${readMinutes(item)}分</p>
   <p class="desc">${esc(item.desc)}</p>
@@ -500,12 +510,34 @@ function itemPage(item, og) {
   </div>
   <h2>あわせて見ると役立つ掲載</h2>
   <div class="related">${relatedItems(item).map(x => `
-    <a class="rel" href="${esc(relHref(x))}">
+    <a class="rel" href="${esc(relHref(x))}"${x.showUntil ? ` data-show-until="${esc(x.showUntil)}"` : ""}>
       ${x.image ? `<img src="${esc(assetUrl(x.image))}" alt="${esc(x.alt || "")}" loading="lazy" decoding="async">` : ""}
       <span class="rel-in"><span class="badges"><span class="badge k-${esc(x.kind)}">${esc(x.type || kindOf(x.kind).name)}</span></span><h3>${esc(x.title)}</h3></span>
     </a>`).join("")}
   </div>
 </article>
+<script>
+(function(){
+  /* showUntil を過ぎた掲載：上部に終了表示を出し、関連掲載から外す。
+     日付の判断は日本時間。公式ページへのボタンは残す。 */
+  function todayJst(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+        year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    }catch(e){
+      var n = new Date();
+      return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+        + "-" + String(n.getDate()).padStart(2,"0");
+    }
+  }
+  var today = todayJst();
+  var note = document.getElementById("endedNote");
+  if(note && note.getAttribute("data-show-until") < today) note.hidden = false;
+  document.querySelectorAll(".related .rel[data-show-until]").forEach(function(a){
+    if(a.getAttribute("data-show-until") < today) a.remove();
+  });
+})();
+</` + `script>
 ${jsonLd({
     "@context": "https://schema.org", "@type": "Article",
     headline: item.title, description: item.desc, image: ogImageUrl(og.image),

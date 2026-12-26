@@ -105,6 +105,7 @@ ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
 .back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
   font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
 .back:hover{background:var(--chip);color:var(--accent-dark)}
+.ended-note{background:var(--chip);color:var(--ink);padding:14px 18px;margin:18px 0;font-weight:700;line-height:1.8}
 .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
 .rel:hover{background:var(--chip)}
@@ -154,6 +155,7 @@ footer a{color:var(--muted);font-weight:700}
 <article>
   <img class="hero-img" src="../../assets/disaster-kit.jpg" alt="水や缶詰など、備蓄した食料が並ぶ様子">
   <div class="badges"><span class="badge k-info">便利情報</span><span class="badge">暮らし・防災</span></div>
+  
   <h1>家庭の備蓄は「最低3日分」から</h1>
   <p class="meta-line">出典：首相官邸「防災の手引き」（2026/12/17確認） ／ 掲載日：2026/12/17 ／ 読む目安：約2分</p>
   <p class="desc">首相官邸の防災の手引きでは、最低3日分の水・食料の備蓄や非常用持ち出しバッグの準備が案内されています。</p>
@@ -169,24 +171,46 @@ footer a{color:var(--muted);font-weight:700}
   </div>
   <h2>あわせて見ると役立つ掲載</h2>
   <div class="related">
+    <a class="rel" href="../year-end-mail/" data-show-until="2027-01-03">
+      <img src="../../assets/year-end-mail.jpg" alt="赤いポストと冬の道" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>年末年始の郵便配達、普通郵便は休む日があります</h3></span>
+    </a>
+    <a class="rel" href="../water-pipe-freeze/">
+      <img src="../../assets/water-pipe-freeze.jpg" alt="冬の屋外の蛇口と水道管" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>帰省で家を空ける前に、水道管の凍結対策</h3></span>
+    </a>
+    <a class="rel" href="../year-end-highway/" data-show-until="2027-01-04">
+      <img src="../../assets/year-end-highway.jpg" alt="冬の高速道路を走る車の列" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-info">便利情報</span></span><h3>年末年始の高速道路、渋滞予測と休日割引なしの日</h3></span>
+    </a>
     <a class="rel" href="../hazard-map/">
       <img src="../../assets/hazard-map.jpg" alt="川と町並みを上空から撮った写真" loading="lazy" decoding="async">
       <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>ハザードマップポータルサイト｜住所から災害リスクを確認</h3></span>
     </a>
-    <a class="rel" href="../kikikuru/">
-      <img src="../../assets/kikikuru.jpg" alt="大雨の中で赤い傘をさして歩く人" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>キキクル（危険度分布）｜大雨の危険度を地図の色で確認</h3></span>
-    </a>
-    <a class="rel" href="../recall-info/">
-      <img src="../../assets/recall-check.jpg" alt="電気ケトルで湯が沸く様子" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>リコール情報サイト｜家にある製品が回収対象か調べる</h3></span>
-    </a>
-    <a class="rel" href="../consumer-hotline-188/">
-      <img src="../../assets/hotline.jpg" alt="ソファでスマートフォンで電話する人" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>消費者ホットライン188｜契約トラブルの相談先</h3></span>
-    </a>
   </div>
 </article>
+<script>
+(function(){
+  /* showUntil を過ぎた掲載：上部に終了表示を出し、関連掲載から外す。
+     日付の判断は日本時間。公式ページへのボタンは残す。 */
+  function todayJst(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+        year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    }catch(e){
+      var n = new Date();
+      return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+        + "-" + String(n.getDate()).padStart(2,"0");
+    }
+  }
+  var today = todayJst();
+  var note = document.getElementById("endedNote");
+  if(note && note.getAttribute("data-show-until") < today) note.hidden = false;
+  document.querySelectorAll(".related .rel[data-show-until]").forEach(function(a){
+    if(a.getAttribute("data-show-until") < today) a.remove();
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"家庭の備蓄は「最低3日分」から","description":"首相官邸の防災の手引きでは、最低3日分の水・食料の備蓄や非常用持ち出しバッグの準備が案内されています。","image":"https://dougubako.kurashi-lab-2026.workers.dev/assets/disaster-kit.jpg","url":"https://dougubako.kurashi-lab-2026.workers.dev/item/disaster-stockpile/","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"くらしの道具箱"},"publisher":{"@type":"Organization","name":"くらしの道具箱"}}</script>
 
 <footer>

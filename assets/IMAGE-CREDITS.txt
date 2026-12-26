@@ -103,3 +103,5 @@ muse-data-control-off.jpg（2026-12-20 追加、Museの始め方と安全設定�
 hero-under.jpg（2026-12-22 追加、トップの背景。運営者がGPTで生成した画像。サイズ調整とJPEG化のみ行っています。商用利用の確認：運営者）
 jaic-college.jpg（2026-12-24 追加、ジェイック 就職カレッジの掲載用。Pexels実写、4:3に切り抜き）
   pexels 4841641
+
+year-end-mail.jpg / water-pipe-freeze.jpg / child-medical-8000.jpg / year-end-highway.jpg / medical-info-net.jpg（指示28、2026-12-27追加の5件用。写真はClaudeが置く予定で、取得元は置いたときにここへ記録する。未配置）

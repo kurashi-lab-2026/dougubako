@@ -1970,6 +1970,8 @@ function icon(name){
      pr: false,             // 広告・紹介リンクなら true（PR表記が自動で出る）
      added: "2026-12-17",   // 掲載日（新着順・新着欄に使う）
      pop: 50,               // おすすめ順の重み（大きいほど上）
+     showUntil: "2027-01-03" // 任意。その日（日本時間）の終わりまで一覧・検索・件数・関連掲載に表示し、
+                           // 過ぎたらそれらから外れる。個別ページは残り、上部に終了表示が出る
      // --- PR商品で使う任意項目（書いたものだけ表示される）---
      price: "2,980円（税込）",  // 価格。確認日時点の価格である旨が自動で付く
      maker: "メーカー名",
@@ -3810,6 +3812,148 @@ var ITEMS = [
     pr:true, added:"2026-12-24", pop:40,
     shop:"株式会社ジェイック"
   }
+  ,
+  {
+    id:"year-end-mail",
+    title:"年末年始の郵便配達、普通郵便は休む日があります",
+    category:"life", kind:"info", type:"便利情報",
+    desc:"2026年12月26日〜2027年1月3日の間、普通扱いの郵便物は配達を休む日があります。速達・書留・レターパック・ゆうパックなどは毎日配達されます。",
+    points:[
+          "普通扱いの郵便物（書留・速達などのオプションをつけないもの）とゆうメールは、12月26日・27日と1月2日が配達休止です",
+          "12月28日から1月1日と1月3日は配達されます",
+          "速達・書留・レターパック・ゆうパックなどは、期間中も毎日配達されます",
+          "郵便局の窓口の営業は局ごとに違います。貯金・保険の窓口は12月30日で終了し、1月4日から再開します"
+    ],
+    body:[
+          "年末年始に出した手紙やはがきが「いつ届くかな」と気になる時期ですね。日本郵便の発表（2026年12月15日）によると、2026年12月26日から2027年1月3日までの間、普通扱いの郵便物（書留・速達などのオプションをつけないもの）とゆうメールは、12月26日・27日と1月2日が配達休止で、12月28日から1月1日と1月3日は配達されます。",
+          "速達、書留、代金引換、配達時間帯指定・配達日指定郵便、レターパック、ゆうパック、ゆうパケット（クリックポストを含む）などは、この期間も毎日配達されます。",
+          "郵便局の窓口の営業は局ごとに違うので、行く前に日本郵便の都道府県別の表で確認してみてください。貯金・保険の窓口は12月30日で終了し、1月4日から再開します。",
+          "年末年始の高速道路の渋滞や船舶の運休で、お届けが遅れることがあります。"
+    ],
+    steps:[
+          "急ぎのものは、速達・書留・レターパック・ゆうパックなど、期間中も毎日配達される形にする",
+          "窓口へ行く前に、日本郵便の都道府県別の表で営業を確認する"
+    ],
+    caution:"個別の郵便局の営業時間は局ごとに違うため、行く前に日本郵便の都道府県別の表で確認してください。年末年始の高速道路の渋滞や船舶の運休で、お届けが遅れることがあります。",
+    image:"assets/year-end-mail.jpg", alt:"赤いポストと冬の道",
+    tags:"郵便 年末年始 配達 休止 普通郵便 ゆうメール 書留 速達 レターパック ゆうパック 日本郵便",
+    url:"https://www.post.japanpost.jp/newsrelease/pressrelease/31700310498.html",
+    cta:"日本郵便の発表を見る", sourceName:"日本郵便", checked:"2026-12-26",
+    pr:false, added:"2026-12-27", pop:88, showUntil:"2027-01-03"
+  },
+  {
+    id:"water-pipe-freeze",
+    title:"帰省で家を空ける前に、水道管の凍結対策",
+    category:"life", kind:"info", type:"便利情報",
+    desc:"福岡県太宰府市の案内では、気温がマイナス4度以下になると水道管の凍結・破裂が多くなります。むき出しの管に布を巻く、長く空けるなら水抜き、といった備えがあります。",
+    points:[
+          "太宰府市の案内では、気温がマイナス4度以下で凍結・破裂が多くなります",
+          "むき出しの蛇口・給水管に保温材や布を巻き、ビニールテープで防水します",
+          "長期間家を空ける場合は、メーターボックス内の栓を閉め、一番低い所のじゃ口から水抜きをします",
+          "凍ったらタオルをかぶせてぬるま湯（50℃程度）をかけます。熱湯は避けてください"
+    ],
+    body:[
+          "寒い地域や冷え込む朝は、水道管が凍って水が出なくなることがあります。福岡県太宰府市の案内では、気温がマイナス4度以下で凍結・破裂が多くなるとされています。",
+          "むき出しの蛇口や給水管には、保温材や布を巻いてビニールテープで防水する、メーターボックスの中に発泡スチロールなどを入れる、といった方法が紹介されています。帰省などで長期間家を空ける場合は、メーターボックス内の栓を閉め、一番低い所のじゃ口から水を抜いておく方法もあります。",
+          "もし凍ってしまったら、タオルをかぶせてぬるま湯（50℃程度）をかける方法が案内されています。熱湯は破裂のおそれがあるので避けてください。",
+          "給湯器・湯沸器は、機種で対策が違うので、取扱説明書かメーカーに問い合わせてください。水道管が破裂したら、メーターボックス内の止水栓で水を止め、修理は水道局の指定事業者や管理会社へ連絡してください。"
+    ],
+    steps:[
+          "むき出しの蛇口・給水管に保温材や布を巻き、ビニールテープで防水する",
+          "長期間家を空ける場合は、メーターボックス内の栓を閉め、一番低い所のじゃ口から水抜きをする",
+          "凍ったらタオルをかぶせてぬるま湯（50℃程度）をかける。熱湯は避ける",
+          "破裂したら、メーターボックス内の止水栓で水を止め、水道局の指定事業者や管理会社へ連絡する"
+    ],
+    caution:"設備や止水栓の形は住まいによって違うため、お住まいの自治体・水道局や管理会社の案内に従ってください。給湯器・湯沸器は機種で対策が違うので、取扱説明書かメーカーに問い合わせてください。",
+    image:"assets/water-pipe-freeze.jpg", alt:"冬の屋外の蛇口と水道管",
+    tags:"水道管 凍結 破裂 帰省 水抜き 保温 止水栓 太宰府市",
+    url:"https://www.city.dazaifu.lg.jp/soshiki/23/2904.html",
+    cta:"太宰府市の案内を見る", sourceName:"太宰府市（福岡県）", checked:"2026-12-26",
+    pr:false, added:"2026-12-27", pop:86
+  },
+  {
+    id:"child-medical-8000",
+    title:"夜や休日に子どもの症状で迷ったら、#8000",
+    category:"life", kind:"free", type:"無料サービス",
+    desc:"休日・夜間に子どもの症状で受診を迷ったとき、小児科医師・看護師に電話で相談できる窓口です。#8000で都道府県の窓口につながります。",
+    points:[
+          "#8000にかけると、お住まいの都道府県の窓口へ自動で転送されます",
+          "小児科医師・看護師に電話で相談できます",
+          "お子さんの症状に応じた対処の仕方や、受診する病院などのアドバイスを受けられます",
+          "実施している時間は都道府県によって違います。緊急のときは119番へ"
+    ],
+    body:[
+          "夜中に子どもが熱を出したり、休日に体調を崩したりすると、受診するか迷うことがあります。厚生労働省の案内では、休日・夜間に子どもの症状で迷ったとき、小児科医師・看護師に電話で相談できる「子ども医療電話相談」があり、#8000にかけることでお住まいの都道府県の窓口へ自動で転送されます。",
+          "お子さんの症状に応じた対処の仕方や、受診する病院などのアドバイスを受けられます。実施している時間は都道府県によって違うので、各都道府県の実施時間は、厚生労働省の実施状況（令和8年5月22日現在）で確認してください。",
+          "出典：厚生労働省「子ども医療電話相談」https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html ／ 実施時間は「子ども医療電話相談事業実施状況」https://www.mhlw.go.jp/topics/2006/10/tp1010-3.html ／ 緊急のときは、厚生労働省「こんな時は迷わず119へ」https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html の案内のとおり、119番へ。"
+    ],
+    steps:[
+          "#8000にかける",
+          "お子さんの症状を伝える",
+          "緊急のときは119番へ"
+    ],
+    caution:"各都道府県の実施時間は、厚生労働省の実施状況（令和8年5月22日現在）で確認してください。地域で変わります。緊急のときは119番へ。",
+    image:"assets/child-medical-8000.jpg", alt:"夜にスマートフォンで電話をかける手元",
+    tags:"子ども医療電話相談 8000 小児科 夜間 休日 子ども 症状 厚生労働省 119",
+    url:"https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html",
+    cta:"厚生労働省の案内を見る", sourceName:"厚生労働省", checked:"2026-12-26",
+    pr:false, added:"2026-12-27", pop:87
+  },
+  {
+    id:"year-end-highway",
+    title:"年末年始の高速道路、渋滞予測と休日割引なしの日",
+    category:"life", kind:"info", type:"便利情報",
+    desc:"2026年12月25日〜2027年1月4日に、10km以上の渋滞が上下線の合計で248回予測されています。年末年始期間中は休日割引が適用されません。",
+    points:[
+          "10km以上の渋滞が、上下線の合計で248回予測されています（予定されている工事規制に伴う渋滞予測も含みます）",
+          "年末は12月25日と30日、年始は1月2日〜3日に注意とされています",
+          "年末年始期間中は休日割引が適用されません。12月26日・27日と1月1日〜3日がその日に当たります",
+          "予測は事故や天候で変わります"
+    ],
+    body:[
+          "帰省や旅行で高速道路を使う人は、出発前に渋滞予測を見ておくと計画が立てやすいです。NEXCO東日本・中日本・西日本・JB本四高速・日本道路交通情報センターの発表（2026年12月1日）では、2026年12月25日から2027年1月4日までの間に、10km以上の渋滞が上下線の合計で248回予測されています。予定されている工事規制に伴う渋滞予測も含みます。年末は12月25日と30日、年始は1月2日〜3日に注意とされています。",
+          "年末年始期間中は休日割引が適用されません。2026年度の休日割引適用日の別紙では、12月26日・27日と1月1日〜3日に適用除外の印が付いています。",
+          "予測は事故や天候で変わるので、出発前に最新の道路情報を確認してみてください。出典：発表 https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016899.html ／ 休日割引の日付は2026年度の休日割引適用日の別紙 https://corp.w-nexco.co.jp/_data/newly/r8/0317h01/pdfs/01.pdf"
+    ],
+    steps:[
+          "出発前に最新の道路情報を確認する",
+          "休日割引が適用されない日を把握する"
+    ],
+    caution:"渋滞予測は事故や天候で変わります。出発前に最新の道路情報を確認してください。",
+    image:"assets/year-end-highway.jpg", alt:"冬の高速道路を走る車の列",
+    tags:"高速道路 年末年始 渋滞予測 休日割引 NEXCO 帰省",
+    url:"https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016899.html",
+    cta:"NEXCOの発表を見る", sourceName:"NEXCO東日本・中日本・西日本ほか", checked:"2026-12-26",
+    pr:false, added:"2026-12-27", pop:85, showUntil:"2027-01-04"
+  },
+  {
+    id:"medical-info-net",
+    title:"休日・夜間に開いている病院の探し方、医療情報ネット",
+    category:"life", kind:"free", type:"無料サービス",
+    desc:"厚生労働省の医療情報ネット（ナビイ）で、病院・薬局を探せます。「急いで探す」では、現在診療中の医療機関や休日・夜間当番医を絞り込めます。",
+    points:[
+          "医療情報ネット（ナビイ）で、病院・薬局を探せます",
+          "「急いで探す」では、現在診療中の医療機関や、休日・夜間当番医を、現在地やエリアから絞り込めます",
+          "名前や場所から探す、条件を組み合わせて探す、都道府県ごとの独自の機能から探す方法もあります",
+          "緊急のときは119番へ"
+    ],
+    body:[
+          "年末年始や夜間に体調が悪くなると、どこが開いているか分からなくて困ることがあります。厚生労働省の案内では、医療情報ネット（ナビイ）で病院・薬局を探せます。",
+          "「急いで探す」では、現在診療中の医療機関や、休日・夜間当番医を、現在地やエリアからスピーディーに絞り込めます。ほかに、名前や場所から探す・条件を組み合わせて探す・都道府県ごとの独自の機能から探す、があります。",
+          "説明の根拠：厚生労働省「上手な医療のかかり方.jp」のナビイの使い方 https://kakarikata.mhlw.go.jp/kakaritsuke/nabii.html ／ 緊急のときは、厚生労働省「こんな時は迷わず119へ」https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html の案内のとおり、119番へ。"
+    ],
+    steps:[
+          "医療情報ネットを開き、「急いで探す」から現在地やエリアで絞り込む",
+          "緊急のときは119番へ"
+    ],
+    caution:"医療機関の診療状況は変わることがあるため、行く前に電話で確認してください。緊急のときは119番へ。",
+    image:"assets/medical-info-net.jpg", alt:"スマートフォンで病院を探す手元",
+    tags:"医療情報ネット ナビイ 病院 薬局 休日 夜間 当番医 厚生労働省 119",
+    url:"https://www.iryou.teikyouseido.mhlw.go.jp/",
+    cta:"医療情報ネットを開く", sourceName:"厚生労働省", checked:"2026-12-26",
+    pr:false, added:"2026-12-27", pop:84
+  }
+
 
 
   /* ここにA8.netの提携案件（kind:"pr", pr:true）や新しい情報を追加していく */
@@ -4505,20 +4649,37 @@ function itemById(id){
   for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i];
   return null;
 }
+/* showUntil（任意）：その日（日本時間）の終わりまで表示する最後の日。
+   過ぎた掲載はトップの一覧・検索・件数・関連掲載から外れるが、
+   個別ページは残り、上部に終了表示が出る（生成スクリプト側）。 */
+function todayJst(){
+  try{
+    return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+      year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+  }catch(e){
+    var n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+      + "-" + String(n.getDate()).padStart(2,"0");
+  }
+}
+function itemVisible(x){
+  return !x.showUntil || String(x.showUntil) >= todayJst();
+}
+function visibleItems(){ return ITEMS.filter(itemVisible); }
 /* 記事ごとの個別ページ。従来の #item/ID は互換用に openFromHash で受ける */
 function pageHref(id){ return "item/" + id + "/"; }
 function countCat(id){
-  return id==="all" ? ITEMS.length
-    : ITEMS.filter(function(x){ return x.category===id; }).length;
+  return id==="all" ? visibleItems().length
+    : visibleItems().filter(function(x){ return x.category===id; }).length;
 }
 function countKind(id){
-  return id==="all" ? ITEMS.length
-    : ITEMS.filter(function(x){ return x.kind===id; }).length;
+  return id==="all" ? visibleItems().length
+    : visibleItems().filter(function(x){ return x.kind===id; }).length;
 }
 function fmtDate(d){ return d ? String(d).replace(/-/g,"/") : ""; }
 function maxOf(key){
   var m = "";
-  ITEMS.forEach(function(x){ if(String(x[key]||"") > m) m = String(x[key]); });
+  visibleItems().forEach(function(x){ if(String(x[key]||"") > m) m = String(x[key]); });
   return m;
 }
 /* 検索用の正規化：全角英数→半角、カタカナ→ひらがな、小文字化 */
@@ -4553,7 +4714,7 @@ function searchScore(x, q){
   return score;
 }
 function filtered(){
-  var list = ITEMS.filter(function(x){
+  var list = visibleItems().filter(function(x){
     if(state.cat!=="all" && x.category!==state.cat) return false;
     if(state.kind!=="all" && state.kind.split("+").indexOf(x.kind) < 0) return false;
     return matchesQuery(x, state.q);
@@ -4570,7 +4731,7 @@ function filtered(){
 }
 function isNew(x){
   var latest = maxOf("added");
-  var hasOlder = ITEMS.some(function(y){ return String(y.added||"") < latest; });
+  var hasOlder = visibleItems().some(function(y){ return String(y.added||"") < latest; });
   return hasOlder && String(x.added||"") === latest;
 }
 function badgeHtml(x){
@@ -4596,6 +4757,8 @@ function validateItems(){
       console.warn("[くらしの道具箱] "+label+" の kind が KINDS にありません: "+x.kind);
     if(x.kind==="pr" && !x.pr) console.warn("[くらしの道具箱] "+label+" は PR商品ですが pr:true がありません");
     if(x.pr && x.kind!=="pr") console.warn("[くらしの道具箱] "+label+" は pr:true ですが kind が pr ではありません");
+    if(x.showUntil && !/^\d{4}-\d{2}-\d{2}$/.test(String(x.showUntil)))
+      console.warn("[くらしの道具箱] "+label+" の showUntil は YYYY-MM-DD 形式で書いてください: "+x.showUntil);
   });
 }
 
@@ -4651,7 +4814,7 @@ function pruneExpiredTrends(){
 function renderChrome(){
   var latestChecked = maxOf("checked");
   $("heroStats").innerHTML =
-      '<div><b>'+ITEMS.length+'件</b>掲載中</div>'
+      '<div><b>'+visibleItems().length+'件</b>掲載中</div>'
     + '<div><b>'+activeDeals().length+'件</b>お得情報</div>'
     + '<div><b>'+countKind("free")+'件</b>無料で使えるサービス</div>'
     + '<div><b>'+esc(fmtDate(latestChecked))+'</b>最新の確認日</div>';
@@ -4681,13 +4844,13 @@ function renderChrome(){
   }).join("");
   bindWordChips($("popularWords"));
 
-  $("operatorStatus").textContent = "現在 " + ITEMS.length + " 件の掲載と、お得情報 "
+  $("operatorStatus").textContent = "現在 " + visibleItems().length + " 件の掲載と、お得情報 "
     + activeDeals().length + " 件を掲載しています（終了したお得情報 " + endedDeals().length
     + " 件は別枠に置いています。便利情報 "
     + countKind("info") + " 件、無料サービス " + countKind("free") + " 件、AI紹介 "
     + countKind("ai") + " 件、PR・商品 " + countKind("pr") + " 件）。最新の確認日は "
     + fmtDate(latestChecked) + " です。";
-  $("footMeta").textContent = "掲載 " + ITEMS.length + " 件 ／ 最新の確認日 " + fmtDate(latestChecked);
+  $("footMeta").textContent = "掲載 " + visibleItems().length + " 件 ／ 最新の確認日 " + fmtDate(latestChecked);
 }
 function bindWordChips(root){
   root.querySelectorAll("[data-word]").forEach(function(b){
@@ -4877,7 +5040,7 @@ function renderSections(){
     });
   });
 
-  var news = ITEMS.slice().sort(function(a,b){
+  var news = visibleItems().slice().sort(function(a,b){
     var da = String(a.checked||"") > String(a.added||"") ? a.checked : a.added;
     var db = String(b.checked||"") > String(b.added||"") ? b.checked : b.added;
     return String(db).localeCompare(String(da)) || (b.pop||0)-(a.pop||0);
@@ -5338,7 +5501,7 @@ function openSuggest(){
           return '<button class="wordchip" data-word="'+esc(w)+'">'+esc(w)+'</button>';
         }).join("") + '</div>';
   } else {
-    var hits = ITEMS.filter(function(x){ return matchesQuery(x,q); })
+    var hits = visibleItems().filter(function(x){ return matchesQuery(x,q); })
       .sort(function(a,b){
         return searchScore(b,q)-searchScore(a,q) || (b.pop||0)-(a.pop||0); }).slice(0,6);
     var dealHits = dealSearchHits(q).slice(0,4);
@@ -5424,7 +5587,7 @@ $("searchClear").addEventListener("click", function(){
    ============================================================ */
 var overlay = $("overlay"), sheet = $("sheet"), lastFocus = null, currentId = null;
 function relatedItems(item){
-  return ITEMS.filter(function(x){ return x.id!==item.id; })
+  return visibleItems().filter(function(x){ return x.id!==item.id; })
     .map(function(x){
       var score = (x.category===item.category ? 2 : 0) + (x.kind===item.kind ? 1 : 0);
       return {x:x, score:score};
@@ -5551,8 +5714,8 @@ function injectJsonLd(){
     "@context":"https://schema.org",
     "@type":"ItemList",
     "name": SITE.name + " 掲載一覧",
-    "numberOfItems": ITEMS.length,
-    "itemListElement": ITEMS.slice()
+    "numberOfItems": visibleItems().length,
+    "itemListElement": visibleItems().slice()
       .sort(function(a,b){ return (b.pop||0)-(a.pop||0); })
       .map(function(x,i){
         return {"@type":"ListItem","position":i+1,"name":x.title,"description":x.desc,"url":pageHref(x.id)};

@@ -105,6 +105,7 @@ ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
 .back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
   font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
 .back:hover{background:var(--chip);color:var(--accent-dark)}
+.ended-note{background:var(--chip);color:var(--ink);padding:14px 18px;margin:18px 0;font-weight:700;line-height:1.8}
 .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
 .rel:hover{background:var(--chip)}
@@ -154,6 +155,7 @@ footer a{color:var(--muted);font-weight:700}
 <article>
   <img class="hero-img" src="../../assets/shucho-kaicho.jpg" alt="テーブルの上に置かれた水のグラス">
   <div class="badges"><span class="badge k-pr">PR・商品</span><span class="badge">美容・健康</span><span class="badge k-pr">PR・紹介リンク</span></div>
+  
   <h1>酒長快朝｜顆粒タイプのサプリメント（14包入り）</h1>
   <p class="meta-line">出典：酒長快朝の紹介ページ、株式会社MAE公式サイト（事業一覧）（2026/12/20確認） ／ 掲載日：2026/12/20 ／ 読む目安：約1分</p>
   <p class="desc">酒長快朝は、顆粒タイプ、グレープフルーツ味、14包入りのサプリメントです。株式会社MAEの公式サイトの「事業一覧」に、サプリメントとして載っています。</p>
@@ -187,6 +189,28 @@ footer a{color:var(--muted);font-weight:700}
     </a>
   </div>
 </article>
+<script>
+(function(){
+  /* showUntil を過ぎた掲載：上部に終了表示を出し、関連掲載から外す。
+     日付の判断は日本時間。公式ページへのボタンは残す。 */
+  function todayJst(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+        year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    }catch(e){
+      var n = new Date();
+      return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+        + "-" + String(n.getDate()).padStart(2,"0");
+    }
+  }
+  var today = todayJst();
+  var note = document.getElementById("endedNote");
+  if(note && note.getAttribute("data-show-until") < today) note.hidden = false;
+  document.querySelectorAll(".related .rel[data-show-until]").forEach(function(a){
+    if(a.getAttribute("data-show-until") < today) a.remove();
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"酒長快朝｜顆粒タイプのサプリメント（14包入り）","description":"酒長快朝は、顆粒タイプ、グレープフルーツ味、14包入りのサプリメントです。株式会社MAEの公式サイトの「事業一覧」に、サプリメントとして載っています。","image":"https://dougubako.kurashi-lab-2026.workers.dev/assets/shucho-kaicho.jpg","url":"https://dougubako.kurashi-lab-2026.workers.dev/item/shucho-kaicho/","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"くらしの道具箱"},"publisher":{"@type":"Organization","name":"くらしの道具箱"}}</script>
 
 <footer>

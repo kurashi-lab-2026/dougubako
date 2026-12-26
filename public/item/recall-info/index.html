@@ -105,6 +105,7 @@ ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
 .back{display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);
   font-weight:700;padding:16px 22px;text-decoration:none;min-height:56px}
 .back:hover{background:var(--chip);color:var(--accent-dark)}
+.ended-note{background:var(--chip);color:var(--ink);padding:14px 18px;margin:18px 0;font-weight:700;line-height:1.8}
 .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rel{background:var(--bg);text-decoration:none;color:var(--ink);display:block;overflow:hidden}
 .rel:hover{background:var(--chip)}
@@ -154,6 +155,7 @@ footer a{color:var(--muted);font-weight:700}
 <article>
   <img class="hero-img" src="../../assets/recall-check.jpg" alt="電気ケトルで湯が沸く様子">
   <div class="badges"><span class="badge k-free">無料サービス</span><span class="badge">暮らし・防災</span></div>
+  
   <h1>リコール情報サイト｜家にある製品が回収対象か調べる</h1>
   <p class="meta-line">出典：消費者庁（2026/12/17確認） ／ 掲載日：2026/12/17 ／ 読む目安：約2分</p>
   <p class="desc">家電・食品・日用品などの回収・無償修理・注意喚起の情報を、消費者庁が一元的に集約して提供するサイトです。メール配信サービスもあります。</p>
@@ -173,20 +175,42 @@ footer a{color:var(--muted);font-weight:700}
       <img src="../../assets/hazard-map.jpg" alt="川と町並みを上空から撮った写真" loading="lazy" decoding="async">
       <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>ハザードマップポータルサイト｜住所から災害リスクを確認</h3></span>
     </a>
+    <a class="rel" href="../child-medical-8000/">
+      <img src="../../assets/child-medical-8000.jpg" alt="夜にスマートフォンで電話をかける手元" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>夜や休日に子どもの症状で迷ったら、#8000</h3></span>
+    </a>
     <a class="rel" href="../kikikuru/">
       <img src="../../assets/kikikuru.jpg" alt="大雨の中で赤い傘をさして歩く人" loading="lazy" decoding="async">
       <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>キキクル（危険度分布）｜大雨の危険度を地図の色で確認</h3></span>
     </a>
-    <a class="rel" href="../consumer-hotline-188/">
-      <img src="../../assets/hotline.jpg" alt="ソファでスマートフォンで電話する人" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>消費者ホットライン188｜契約トラブルの相談先</h3></span>
-    </a>
-    <a class="rel" href="../police-9110/">
-      <img src="../../assets/phone-consult.jpg" alt="キッチンで電話をかける人" loading="lazy" decoding="async">
-      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>警察相談専用電話「#9110」｜緊急ではない相談はこちらへ</h3></span>
+    <a class="rel" href="../medical-info-net/">
+      <img src="../../assets/medical-info-net.jpg" alt="スマートフォンで病院を探す手元" loading="lazy" decoding="async">
+      <span class="rel-in"><span class="badges"><span class="badge k-free">無料サービス</span></span><h3>休日・夜間に開いている病院の探し方、医療情報ネット</h3></span>
     </a>
   </div>
 </article>
+<script>
+(function(){
+  /* showUntil を過ぎた掲載：上部に終了表示を出し、関連掲載から外す。
+     日付の判断は日本時間。公式ページへのボタンは残す。 */
+  function todayJst(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",
+        year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    }catch(e){
+      var n = new Date();
+      return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0")
+        + "-" + String(n.getDate()).padStart(2,"0");
+    }
+  }
+  var today = todayJst();
+  var note = document.getElementById("endedNote");
+  if(note && note.getAttribute("data-show-until") < today) note.hidden = false;
+  document.querySelectorAll(".related .rel[data-show-until]").forEach(function(a){
+    if(a.getAttribute("data-show-until") < today) a.remove();
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"リコール情報サイト｜家にある製品が回収対象か調べる","description":"家電・食品・日用品などの回収・無償修理・注意喚起の情報を、消費者庁が一元的に集約して提供するサイトです。メール配信サービスもあります。","image":"https://dougubako.kurashi-lab-2026.workers.dev/assets/recall-check.jpg","url":"https://dougubako.kurashi-lab-2026.workers.dev/item/recall-info/","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"くらしの道具箱"},"publisher":{"@type":"Organization","name":"くらしの道具箱"}}</script>
 
 <footer>
