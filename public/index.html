@@ -1396,6 +1396,8 @@ footer{margin-top:76px}
         </ul>
         <div class="season-links">
           <a class="season-link" href="item/emergency-7119/">急な体調不良の相談先</a>
+          <a class="season-link sub" data-item="medical-info-net" href="item/medical-info-net/">休日・夜間の病院の探し方</a>
+          <a class="season-link sub" data-item="child-medical-8000" href="item/child-medical-8000/">子どもの症状の相談 #8000</a>
           <a class="season-link sub" href="item/mynaportal/">オンライン手続きを見る</a>
         </div>
       </article>
@@ -1426,7 +1428,10 @@ footer{margin-top:76px}
           <li>実家の家電や暖房器具は、型番とリコール対象かも見る</li>
         </ul>
         <div class="season-links">
-          <a class="season-link" href="item/recall-info/">リコール対象か調べる</a>
+          <a class="season-link" data-item="year-end-mail" href="item/year-end-mail/">郵便の配達日を見る</a>
+          <a class="season-link sub" data-item="water-pipe-freeze" href="item/water-pipe-freeze/">水道管の凍結対策を見る</a>
+          <a class="season-link sub" data-item="year-end-highway" href="item/year-end-highway/">高速の渋滞予測を見る</a>
+          <a class="season-link sub" href="item/recall-info/">リコール対象か調べる</a>
           <a class="season-link sub" href="item/food-expiry-dates/">食品の期限を見る</a>
         </div>
       </article>
@@ -1904,6 +1909,8 @@ var KINDS = [
 
 /* 困りごとから探す導線。q は検索語、cat / kind は絞り込み（任意） */
 var SCENES = [
+  {label:"夜や休日の体調不良・相談先", q:"休日 夜間"},
+  {label:"帰省・年末年始の備え",       q:"帰省"},
   {label:"大雨・災害に備える",       q:"防災"},
   {label:"電気代を下げたい",         q:"電気代"},
   {label:"契約トラブルで困っている", q:"契約 トラブル"},
@@ -1916,7 +1923,7 @@ var SCENES = [
 ];
 
 /* よく探される言葉（検索候補とサイドバーに表示） */
-var POPULAR_WORDS = ["Muse","防災","電気代","無料","AI","年金","確定申告","相談","省エネ","食品","手続き","子育て","法律"];
+var POPULAR_WORDS = ["Muse","年末年始","防災","電気代","無料","AI","年金","確定申告","相談","省エネ","食品","手続き","子育て","法律"];
 
 /* アイコン（線画SVG）。新しい絵柄はここに path を足す */
 var ICONS = {
@@ -4811,6 +4818,15 @@ function pruneExpiredTrends(){
 /* ============================================================
    描画：ヘッダー周り・サイドバー・ヒーロー
    ============================================================ */
+/* 年末年始特集の入口リンク（data-item）は、記事の表示期限
+   （showUntil）が過ぎたら自動で消す。期限の元は記事データの1か所だけ。 */
+function pruneExpiredSeasonLinks(){
+  var visible = {};
+  visibleItems().forEach(function(x){ visible[x.id] = true; });
+  document.querySelectorAll("#seasonal [data-item]").forEach(function(a){
+    if(!visible[a.getAttribute("data-item")]) a.style.display = "none";
+  });
+}
 function renderChrome(){
   var latestChecked = maxOf("checked");
   $("heroStats").innerHTML =
@@ -5833,6 +5849,7 @@ function injectJsonLd(){
 validateItems();
 validateOffers();
 pruneExpiredTrends();
+pruneExpiredSeasonLinks();
 renderChrome();
 render();
 renderDeals();
