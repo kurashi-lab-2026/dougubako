@@ -114,3 +114,6 @@ raitooe-aura.jpg（2026-12-27 追加。RAITOOE AURAの掲載用。商品その�
 
 dti-wimax.jpg（2026-12-27 追加。DTI WiMAX 2+の掲載用。商品そのものではなく、Wi-Fiルーターのイメージ。4:3に切り抜き）
   https://images.pexels.com/photos/28348054/pexels-photo-28348054.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+biglobe-hikari.jpg（2026-12-27 追加。BIGLOBE光の掲載用。商品そのものではなく、光ファイバーのケーブルのイメージ。4:3に切り抜き）
+  https://images.pexels.com/photos/1624895/pexels-photo-1624895.jpeg?auto=compress&cs=tinysrgb&w=1600
