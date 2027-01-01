@@ -274,7 +274,7 @@ table.spec th{background:var(--chip);width:150px;font-weight:900;white-space:now
 table.spec tr:nth-child(even) td{background:var(--bg)}
 h2{margin:34px 0 12px;font-size:16.5px;letter-spacing:.08em;color:var(--accent-dark);font-weight:900}
 ul.points,ol.points{margin:0;padding-left:1.4em;line-height:2.1;font-size:16px}
-.body-text p{margin:0 0 14px;line-height:2;font-size:16px}
+.body-text p{margin:0 0 14px;line-height:2;font-size:16px;overflow-wrap:anywhere}
 .caution{background:var(--k-pr-bg);padding:17px 20px;font-size:15.5px;line-height:1.95}
 .prbox{background:var(--bg);padding:16px 20px;font-size:14px;color:var(--muted);line-height:1.9;margin-top:26px}
 .code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
